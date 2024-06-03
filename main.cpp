@@ -1,12 +1,13 @@
 #include <iostream>
+#include "klasy.h"
 
 using namespace std;
 
 int main()
 {
-	cout << "Jakub Fraczek" << endl;
-	cout << "spokoloko";
+	Pokoj pokoj1;
 
+	pokoj1.Zarezerwuj();
+	pokoj1.Wyswietldane();
 
-	cout << "Test zgodnoœci i konfilktu" << endl;
 }
