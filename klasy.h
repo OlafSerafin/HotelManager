@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <fstream>
+#include <string>
 using namespace std;
 
 class Pokoj {
@@ -8,13 +9,12 @@ class Pokoj {
 
 public:
 
-	Pokoj();
+	Pokoj() {};
 	int id;
-	int rezerawcja[6]; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJZAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
+	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJZAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
 	
 	virtual void zarezerwuj() = 0;
 	
-	virtual void Wyswietldane();
 
 
 
@@ -22,6 +22,7 @@ public:
 
 class Pokoj2 : virtual Pokoj {
 public:
+	Pokoj2();
 	void zarezerwuj();
 	string osoby[2];
 
