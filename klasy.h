@@ -28,3 +28,6 @@ public:
 
 
 };
+
+int konwersja(int dzien, int miesiac);//zamienia date na kolejny dzieñ roku
+int dlugosc(int dp, int mp, int dw, int mw);//liczy iloœæ noclegów (dp-dzieñ przyjazdu, mp-miesi¹c przyjazdu, dw-dzieñ wyjazdu, mw-miesi¹c wyjazdu)
