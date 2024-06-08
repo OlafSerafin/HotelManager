@@ -2,7 +2,19 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
 using namespace std;
+
+class Rezerwacja
+{
+	int ID;
+	int numerPokoju;
+	int iloscOsob;
+	int dataPrzyjazdu;
+	int dataWyjazdu;
+public:
+	Rezerwacja(int id,int nrp, int ilosc, int dp, int dw);
+};
 
 class Pokoj {
 
@@ -30,4 +42,10 @@ public:
 };
 
 int konwersja(int dzien, int miesiac);//zamienia date na kolejny dzieñ roku
+
 int dlugosc(int dp, int mp, int dw, int mw);//liczy iloœæ noclegów (dp-dzieñ przyjazdu, mp-miesi¹c przyjazdu, dw-dzieñ wyjazdu, mw-miesi¹c wyjazdu)
+
+int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob);//na podstawie dostêpnych danych sprawdza dostêpnoœæ pokoi(zwraca numer wolnego pokoju - jeœli 0 to nie ma wolnego pokoju)
+
+void tworzenieRezerwacji();//pobiera od u¿ytdownika dane na temat pobytu
+int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ

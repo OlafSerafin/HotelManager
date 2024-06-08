@@ -1,6 +1,123 @@
 #include "klasy.h"
 int ID = 1;
 
+int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob)
+{
+	if (iloscOsob == 1 || iloscOsob == 2)
+	{
+		return 1;//sprawdza pokój 1,2,3
+	}
+	else if(iloscOsob == 3)
+	{
+		//sprawdza pokój 4,5,6
+	}
+	else if (iloscOsob == 4)
+	{
+		//sprawdza pokój 7,8,9
+	}
+	return 0;
+}
+
+int przechwytywanieID()
+{
+	char id{};
+	fstream plik;
+	fstream plik2;
+	plik.open("plik.txt", ios::in);
+	if (plik.good())
+	{
+		plik.get(id);
+		plik.close();
+	}
+	else
+		cout << "Brak dostepu do pliku!" << endl;
+
+	plik.open("plik.txt", ios::out);
+	if (plik.good())
+	{
+		plik << id;
+	}
+	else
+		cout << "Brak dostepu do pliku!" << endl;
+	
+	return id;
+}
+
+void tworzenieRezerwacji()
+{
+	int mp, dp, mw, dw, ig;
+	string test = "pierwszy";
+
+	cout << "Podaj miesiac przyjazdu: ";
+	cin >> mp;
+	cout << "Podaj dzien przyjazdu: ";
+	cin >> dp;
+	cout << "Podaj miesiac wyjazdu: ";
+	cin >> mw;
+	cout << "Podaj dzien wyjazdu: ";
+	cin >> dw;
+	cout << "Podaj ilosc gosci: ";
+	cin >> ig;
+	
+	int dataPrzyjazdu = konwersja(dp, mp);
+	int dataWyjazdu = konwersja(dw, mw);
+	int dlugoscPobytu = dataWyjazdu - dataPrzyjazdu;
+	int pokoj=sprawdznieDostepnosci(dataPrzyjazdu, dataWyjazdu, ig);
+	if (pokoj == 0)
+		cout << "Brak dostepnych pokoi";
+	else
+	{
+		int ID = przechwytywanieID();
+		Rezerwacja* rezerwacja = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
+	}
+
+}
+Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
+	ID(id),numerPokoju(nrp), iloscOsob(ilosc), dataPrzyjazdu(dp), dataWyjazdu(dw) 
+{
+	string filename = "1.txt";
+	vector<string> lines;
+	string line;
+	int lineNumberToEdit = 7;// Numer linii, któr¹ chcemy edytowaæ (np. 2 oznacza trzeci¹ liniê, indeksy od 0)
+	lineNumberToEdit--;
+	string newContent = "dupa";
+
+	// Otwieranie pliku do odczytu
+	ifstream inputFile(filename);
+	if (!inputFile.is_open()) {
+		cerr << "Unable to open file for reading." << endl;
+	}
+
+	// Odczytanie ca³ego pliku do wektora linii
+	while (getline(inputFile, line)) {
+		lines.push_back(line);
+	}
+	inputFile.close(); // Zamkniêcie pliku po odczycie
+
+	// Sprawdzanie, czy numer linii do edycji jest poprawny
+	if (lineNumberToEdit < 0 || lineNumberToEdit >= lines.size()) {
+		cerr << "Invalid line number." << endl;
+	}
+
+	// Modyfikacja odpowiedniej linii
+	lines[lineNumberToEdit] = newContent;
+
+	// Otwieranie pliku do zapisu (wyczyszczenie zawartoœci pliku)
+	ofstream outputFile(filename);
+	if (!outputFile.is_open()) {
+		cerr << "Unable to open file for writing." << endl;
+	}
+
+	// Zapisanie zmienionej zawartoœci z powrotem do pliku
+	for (const auto& modifiedLine : lines) {
+		outputFile << modifiedLine << "\n";
+	}
+	outputFile.close(); // Zamkniêcie pliku po zapisie
+
+	// Wyœwietlenie potwierdzenia
+	cout << "Line " << lineNumberToEdit + 1 << " has been modified." << endl;
+}
+
 Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	this->id = ID;
 	ID++;
