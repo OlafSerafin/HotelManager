@@ -5,7 +5,8 @@ int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob)
 {
 	if (iloscOsob == 1 || iloscOsob == 2)
 	{
-		return 1;//sprawdza pokój 1,2,3
+
+		return 2;//sprawdza pokój 1,2,3
 	}
 	else if(iloscOsob == 3)
 	{
@@ -22,8 +23,7 @@ int przechwytywanieID()
 {
 	char id{};
 	fstream plik;
-	fstream plik2;
-	plik.open("plik.txt", ios::in);
+	plik.open("id.txt", ios::in);
 	if (plik.good())
 	{
 		plik.get(id);
@@ -31,22 +31,24 @@ int przechwytywanieID()
 	}
 	else
 		cout << "Brak dostepu do pliku!" << endl;
+	int ID = id - '0';
 
-	plik.open("plik.txt", ios::out);
+	ID++;
+
+	plik.open("id.txt", ios::out);
 	if (plik.good())
 	{
-		plik << id;
+		plik << ID;
 	}
 	else
 		cout << "Brak dostepu do pliku!" << endl;
 	
-	return id;
+	return ID;
 }
 
 void tworzenieRezerwacji()
 {
 	int mp, dp, mw, dw, ig;
-	string test = "pierwszy";
 
 	cout << "Podaj miesiac przyjazdu: ";
 	cin >> mp;
@@ -72,50 +74,51 @@ void tworzenieRezerwacji()
 	}
 
 }
+
 Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 	ID(id),numerPokoju(nrp), iloscOsob(ilosc), dataPrzyjazdu(dp), dataWyjazdu(dw) 
 {
-	string filename = "1.txt";
-	vector<string> lines;
-	string line;
-	int lineNumberToEdit = 7;// Numer linii, któr¹ chcemy edytowaæ (np. 2 oznacza trzeci¹ liniê, indeksy od 0)
-	lineNumberToEdit--;
-	string newContent = "dupa";
+	string filename = to_string(nrp) + ".txt";
+	for (int i = dp; i <= dw; i++)
+	{
+		vector<string> lines;
+		string line;
+		int lineNumberToEdit = i;// Numer linii, któr¹ chcemy edytowaæ (np. 2 oznacza trzeci¹ liniê, indeksy od 0)
+		lineNumberToEdit--;
+		string newContent = to_string(id);
 
-	// Otwieranie pliku do odczytu
-	ifstream inputFile(filename);
-	if (!inputFile.is_open()) {
-		cerr << "Unable to open file for reading." << endl;
+		// Otwieranie pliku do odczytu
+		ifstream inputFile(filename);
+		if (!inputFile.is_open()) {
+			cerr << "Unable to open file for reading." << endl;
+		}
+
+		// Odczytanie ca³ego pliku do wektora linii
+		while (getline(inputFile, line)) {
+			lines.push_back(line);
+		}
+		inputFile.close(); // Zamkniêcie pliku po odczycie
+
+		// Sprawdzanie, czy numer linii do edycji jest poprawny
+		if (lineNumberToEdit < 0 || lineNumberToEdit >= lines.size()) {
+			cerr << "Invalid line number." << endl;
+		}
+
+		// Modyfikacja odpowiedniej linii
+		lines[lineNumberToEdit] = newContent;
+
+		// Otwieranie pliku do zapisu (wyczyszczenie zawartoœci pliku)
+		ofstream outputFile(filename);
+		if (!outputFile.is_open()) {
+			cerr << "Unable to open file for writing." << endl;
+		}
+
+		// Zapisanie zmienionej zawartoœci z powrotem do pliku
+		for (const auto& modifiedLine : lines) {
+			outputFile << modifiedLine << "\n";
+		}
+		outputFile.close(); // Zamkniêcie pliku po zapisie
 	}
-
-	// Odczytanie ca³ego pliku do wektora linii
-	while (getline(inputFile, line)) {
-		lines.push_back(line);
-	}
-	inputFile.close(); // Zamkniêcie pliku po odczycie
-
-	// Sprawdzanie, czy numer linii do edycji jest poprawny
-	if (lineNumberToEdit < 0 || lineNumberToEdit >= lines.size()) {
-		cerr << "Invalid line number." << endl;
-	}
-
-	// Modyfikacja odpowiedniej linii
-	lines[lineNumberToEdit] = newContent;
-
-	// Otwieranie pliku do zapisu (wyczyszczenie zawartoœci pliku)
-	ofstream outputFile(filename);
-	if (!outputFile.is_open()) {
-		cerr << "Unable to open file for writing." << endl;
-	}
-
-	// Zapisanie zmienionej zawartoœci z powrotem do pliku
-	for (const auto& modifiedLine : lines) {
-		outputFile << modifiedLine << "\n";
-	}
-	outputFile.close(); // Zamkniêcie pliku po zapisie
-
-	// Wyœwietlenie potwierdzenia
-	cout << "Line " << lineNumberToEdit + 1 << " has been modified." << endl;
 }
 
 Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
@@ -123,7 +126,6 @@ Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	ID++;
 	cout << "NUMER IDENTYFIKATORA KONSTRUKTORA : " << this->id;
 }		//TWORZENIE IDENTYFIKATORA POKOJU
-
 
  void Pokoj2::zarezerwuj() {
 
@@ -151,7 +153,6 @@ Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 
 	 fs.close();
 }
-
 
  int konwersja(int dzien, int miesiac)
  {

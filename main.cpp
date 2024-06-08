@@ -9,4 +9,6 @@ int main()
 	darek.zarezerwuj();
 
 	cout << static_cast<char>(23);
+
+	tworzenieRezerwacji();
 }
