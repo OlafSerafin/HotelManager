@@ -42,6 +42,14 @@ public:
 
 
 };
+class Pokoj3 : virtual Pokoj
+{
+public:
+	Pokoj2();
+	void zarezerwuj();
+	void wyszukajgoscia(int numer_rezerwacji);
+	string osoby[3];
+};
 
 int konwersja(int dzien, int miesiac);//zamienia date na kolejny dzieñ roku
 
