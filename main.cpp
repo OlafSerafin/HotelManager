@@ -14,7 +14,7 @@ int main()
 		cout << "Zmien rezerwacje - 2" << endl;
 		cout << "Wyswietl rezerwacje - 3" << endl;
 		cout << "Ocen swoj pobyt - 4" << endl;
-		cout << "Wyjscie - ESC" << endl;
+		cout << "Wyjscie - 5" << endl;
 		while (true)
 		{
 			if (GetAsyncKeyState('1') & 0x8000) //PO NACISNIECIU KLAWISZA 1 PRZECHODZI DO OPCJI PRZYPISANEJ KLAWISZOWI, ANALOGICZNIE DLA RESZTY
@@ -83,7 +83,7 @@ int main()
 				}
 				break;
 			}
-			else if (GetAsyncKeyState(VK_ESCAPE) & 0x8000)
+			else if (GetAsyncKeyState('5') & 0x8000)
 			{
 				system("cls");
 				FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
