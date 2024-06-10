@@ -1,22 +1,65 @@
 #include "klasy.h"
 int ID = 1;
 
+bool sprawdzaniePokoju(int p, int w, int nrPokoju)
+{
+	string plik = to_string(nrPokoju) + ".txt";
+	fstream pokoj(plik);
+	string x;
+	int licznik{};
+	if (pokoj.good())
+	{
+		for (int i = 1; i < p; i++)
+		{
+			pokoj >> x;
+		}
+		for (int i = p; i <= w; i++)
+		{
+			pokoj >> x;
+			int y = stoi(x);
+			licznik += y;
+		}
+		pokoj.close();
+
+	}
+	else cout << "Blad!" << endl;
+	if (licznik == 0)
+		return 1;
+	else
+		return 0;
+}
+
 int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob)
 {
-	if (iloscOsob == 1 || iloscOsob == 2)
+	int x{};
+	switch (iloscOsob)
 	{
-
-		return 2;//sprawdza pokój 1,2,3
-	}
-	else if(iloscOsob == 3)
+	case 1:
 	{
-		//sprawdza pokój 4,5,6
+		x = 1;
+		break;
 	}
-	else if (iloscOsob == 4)
+	case 2:
 	{
-		//sprawdza pokój 7,8,9
+		x = 1;
+		break;
 	}
-	return 0;
+	case 3:
+	{
+		x = 4;
+		break;
+	}
+	case 4:
+	{
+		x = 7;
+		break;
+	}
+	}
+	while (sprawdzaniePokoju(przyjazd, wyjazd, x) == false && x < 10)
+	{
+		x++;
+	}
+	return x;
 }
 
 int przechwytywanieID()
@@ -85,8 +128,8 @@ void tworzenieRezerwacji()
 	int dataWyjazdu = konwersja(dw, mw);
 	int dlugoscPobytu = dataWyjazdu - dataPrzyjazdu;
 	int pokoj=sprawdznieDostepnosci(dataPrzyjazdu, dataWyjazdu, ig);
-	if (pokoj == 0)
-		cout << "Brak dostepnych pokoi";
+	if (pokoj == 10)
+		cout << "Brak dostepnych pokoi :("<<endl;
 	else
 	{
 		int ID = przechwytywanieID();
