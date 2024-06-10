@@ -35,7 +35,40 @@ Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	 fs.close();
 }
 
+ void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
+	 string slowo;
+	 std::ifstream fs; // DO OCZTYTU
+	 string* c = new string;
+	 *c = to_string(this->id) + ".txt";
+	 fs.open(*c);
+	 delete c;
+	 bool znaleziono = 0;
+	 char* str = nullptr;
+	 cout << "\n\n\n";
+	 if (fs.is_open()) {
 
+		 int i = 5;
+		 while (!fs.eof()) {
+										//WYSZUKUJE KOLEJNE SLOWA
+			 fs >> slowo;
+			 cout <<slowo << " " << static_cast<int>(slowo[0]) << endl;
+			 if (i == 6) {
+
+
+				 cout << "NUMER REZERWACJI: " << slowo << endl;
+
+				 if (numer_rezerwacji == static_cast<int>(slowo[0]) -48 ){
+				 
+					 cout << "ZNALEZIONO REZERWACJE!!!";
+				 }
+				 i = 0;
+			 }
+			 i++;
+		 }
+		 //TUTAJ TJESZCE DO ZROBIENIA
+	 }
+	 else cout << "Cos poszlo ni tak :<";
+ }
  int konwersja(int dzien, int miesiac)
  {
 	 int x{};

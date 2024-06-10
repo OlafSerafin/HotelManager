@@ -5,8 +5,9 @@ using namespace std;
 
 int main()
 {
+
 	Pokoj2 darek;
-	darek.zarezerwuj();
+	darek.wyszukajgoscia(1);
 
 	cout << static_cast<char>(23);
 }

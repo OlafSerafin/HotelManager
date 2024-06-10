@@ -14,16 +14,18 @@ public:
 	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJZAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
 	
 	virtual void zarezerwuj() = 0;
-	
+	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
 
 
 
 };
 
+
 class Pokoj2 : virtual Pokoj {
 public:
 	Pokoj2();
 	void zarezerwuj();
+	void wyszukajgoscia(int numer_rezerwacji);
 	string osoby[2];
 
 
