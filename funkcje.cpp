@@ -120,6 +120,11 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 		outputFile.close(); // Zamkniêcie pliku po zapisie
 	}
 }
+Opinia::Opinia()
+{
+	this->id = id;
+
+}
 
 Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	this->id = ID;

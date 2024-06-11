@@ -15,6 +15,12 @@ class Rezerwacja
 public:
 	Rezerwacja(int id,int nrp, int ilosc, int dp, int dw);
 };
+class Opinia
+{
+	int id;
+public:
+	Opinia(int id);
+};
 
 class Pokoj {
 
