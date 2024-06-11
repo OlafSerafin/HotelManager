@@ -46,6 +46,26 @@ int przechwytywanieID()
 	return ID;
 }
 
+void wyswietlanieRezerwacji() {
+	string linia;
+	int id;
+	int pokoj;
+	cout << "Podaj numer id: ";
+	cin >> id;
+	ifstream plik;
+	plik.open("rezerwacje.txt");
+	for (int i = 1;i <= id;i++) {
+		getline(plik,linia);
+	}
+	pokoj = static_cast<int>(linia[0]) - 48;
+
+	if(pokoj <=3){
+			Pokoj2 * pokoik = new Pokoj2(pokoj);
+			pokoik->wyszukajgoscia(id);
+			delete pokoik;
+	}
+
+}
 void tworzenieRezerwacji()
 {
 	int mp, dp, mw, dw, ig;
@@ -71,6 +91,7 @@ void tworzenieRezerwacji()
 	{
 		int ID = przechwytywanieID();
 		Rezerwacja* rezerwacja = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
+		delete rezerwacja;
 	}
 
 }
@@ -126,45 +147,17 @@ Opinia::Opinia()
 
 }
 
-Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
-	this->id = ID;
-	ID++;
-	cout << "NUMER IDENTYFIKATORA KONSTRUKTORA : " << this->id<<endl;//A TU NIE POWINNO BYC PO PROSTU NUMERU REZERWACJI??
-}		//TWORZENIE IDENTYFIKATORA POKOJU
-
- void Pokoj2::zarezerwuj() {
-
-	 cout << "Podaj date wyjazdu (dzien, miesiac, rok): " << endl;
-	 for (int i = 0; i < 3;i++) {
-		 cin >> rezerawcja[i];
-
-	 }					//WPISYWANIE DATY PRYJAZDU
-	 
-	 //TUTAJ DO DOKONCZENIA WPISYWANIE DATY ODJAZDU
-
-
-
-
-	 std::ofstream fs; //OTWIERANIE PLIKU TEKSTOWEGO
-	 string osoby[2]{};
-	 
-	 string c = to_string(id)+".txt";
-	 fs.open(c);
-	 fs << "" << endl;
-
-	 for (int i = 0; i < 2;i++) {
-		 std::getline(std::cin,osoby[i]);
-		 fs << i+1 << " " << osoby[i] << endl;
-	 }
-
-	 fs.close();
+Pokoj2::Pokoj2(int nr_pokoju)
+{ 
+	this->nr_pokoju = nr_pokoju;
 }
+	 
 
  void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
 	 string slowo;
 	 std::ifstream fs; // DO OCZTYTU
 	 string* c = new string;
-	 *c = to_string(this->id) + ".txt";
+	 *c = to_string(numer_rezerwacji) + ".txt";
 	 fs.open(*c);
 	 delete c;
 	 bool znaleziono = 0;
@@ -172,42 +165,14 @@ Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	 cout << "\n\n\n";
 	 if (fs.is_open()) {
 
-		 int i = 5;
 		 while (!fs.eof()) {
 										//WYSZUKUJE KOLEJNE SLOWA
-			 fs >> slowo;
-			 cout <<slowo << " " << static_cast<int>(slowo[0]) << endl;
-			 if (i == 6) {
-
-
-				 cout << "NUMER REZERWACJI: " << slowo << endl;
-
-				 if (numer_rezerwacji == static_cast<int>(slowo[0]) -48 ){
-				 
-					 cout << "ZNALEZIONO REZERWACJE!!!";
-				 }
-				 i = 0;
-			 }
-			 i++;
+			
 		 }
 		 //TUTAJ TJESZCE DO ZROBIENIA
 	 }
 	 else cout << "Cos poszlo ni tak :<";
  }
-Pokoj3::Pokoj3()
-{
-	this->id = ID;
-	ID++;
-	cout << "NUMER REZERWACJI: " << ID << endl;
-}
-virtual void Pokoj3::zarezerwuj()
-{
-	int dp, mp, rp, dw, mw, rw;
-	cout << "Podaj date przyjazdu (dzien, miesiac, rok):";
-	cin.getline(dp, mp, rp);
-
-
-}
  int konwersja(int dzien, int miesiac)
  {
 	 int x{};
