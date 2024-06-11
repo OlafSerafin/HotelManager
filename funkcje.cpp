@@ -124,7 +124,7 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 Pokoj2::Pokoj2() { //DO POPRAWIENIA!!!!!!!
 	this->id = ID;
 	ID++;
-	cout << "NUMER IDENTYFIKATORA KONSTRUKTORA : " << this->id;
+	cout << "NUMER IDENTYFIKATORA KONSTRUKTORA : " << this->id<<endl;
 }		//TWORZENIE IDENTYFIKATORA POKOJU
 
  void Pokoj2::zarezerwuj() {

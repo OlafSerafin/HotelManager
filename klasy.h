@@ -45,7 +45,7 @@ public:
 class Pokoj3 : virtual Pokoj
 {
 public:
-	Pokoj2();
+	Pokoj3();
 	void zarezerwuj();
 	void wyszukajgoscia(int numer_rezerwacji);
 	string osoby[3];
