@@ -27,6 +27,7 @@ public:
 	
 	virtual void zarezerwuj() = 0;
 	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
+	virtual ~Pokoj();
 
 
 
