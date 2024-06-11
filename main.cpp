@@ -15,7 +15,8 @@ int main()
 			cout << "Zmien rezerwacje - 2" << endl;
 			cout << "Wyswietl rezerwacje - 3" << endl;
 			cout << "Ocen swoj pobyt - 4" << endl;
-			cout << "Wyjscie - 5" << endl;
+			cout << "Zobacz opinie - 5" << endl;
+			cout << "Wyjscie - 6" << endl;
 			znak = _getch();
 			while (true)
 			{
@@ -73,7 +74,7 @@ int main()
 					
 						system("cls");
 						FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
-						Opinia::tworzenieOpinii();
+						tworzenieOpinii();
 						cout << "Nacisnij ESC, aby powrocic do MENU GLOWNEGO" << endl;
 						while (true) //POWROT DO MENU GLOWNEGO
 						{

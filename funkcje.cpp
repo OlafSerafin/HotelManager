@@ -141,29 +141,49 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 		outputFile.close(); // Zamkniêcie pliku po zapisie
 	}
 }
-Opinia::Opinia(int id; int iloscGwiazdek; string komentarz)
+Opinia::Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena)
 {
 	this->id = id;
-	this->iloscGwiazdek = iloscGwiazdek;
-	this->komentarz = komentarz;
+	this->caloksztalt = caloksztalt;
+	this->czystosc = czystosc;
+	this->obsluga = obsluga;
+	this->lokalizacja = lokalizacja;
+	this->cena = cena;
 }
-void Opinia::tworzenieOpinii()
+void tworzenieOpinii()
 {	
+	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
 	cout << "Podaj numer swojej rezerwacji: ";
 	cin >> id;
 	cout << "Ocen swoj pobyt w skali 1-5: ";
-	cin >> iloscGwiazdek;
-	cout << "Napisz komentarz (max. 100 znakow): ";
-	cin.getline(komentarz);
+	cin >> caloksztalt;
+	cout << "Ocen czystosc pokoju w skali 1-5: ";
+	cin >> czystosc;
+	cout << "Ocen obsluge w skali 1-5: ";
+	cin >> obsluga;
+	cout << "Ocen lokalizacje w skali 1-5: ";
+	cin >> lokalizacja;
+	cout << "Ocen cene w skali 1-5: ";
+	cin >> cena;
+	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
 	fstream file("opinie.txt", ios::out);
 	if (file.good())
 	{
+		for (int i = 0;i <= id;i++)
+		{
+			if (i == id)
+			{
+				file << opinia;
+			}
 
+		}
 	}
 	else
 	{
 		cout << "Nie mozna aktualnie stworzyc opinii. Sprobuj ponownie pozniej";
 	}
+	delete opinia;
+	file.close();
 }
 
 Pokoj2::Pokoj2(int nr_pokoju)

@@ -18,12 +18,9 @@ public:
 };
 class Opinia
 {
-	int id;
-	int iloscGwiazdek;
-	string komentarz;
+	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
 public:
-	Opinia(int id, int iloscGwiazdek, string komentarz);
-	void tworzenieOpinii();
+	Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena);
 	void odczytywanieOpini();
 };
 
@@ -58,3 +55,4 @@ int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob);//na podstawi
 void wyswietlanieRezerwacji();
 void tworzenieRezerwacji();//pobiera od u¿ytdownika dane na temat pobytu
 int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ
+void tworzenieOpinii();
