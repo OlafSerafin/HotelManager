@@ -195,7 +195,14 @@ Pokoj3::Pokoj3()
 	ID++;
 	cout << "NUMER REZERWACJI: " << ID << endl;
 }
-Pokoj3::
+virtual void Pokoj3::zarezerwuj()
+{
+	int dp, mp, rp, dw, mw, rw;
+	cout << "Podaj date przyjazdu (dzien, miesiac, rok):";
+	cin.getline(dp, mp, rp);
+
+
+}
  int konwersja(int dzien, int miesiac)
  {
 	 int x{};
