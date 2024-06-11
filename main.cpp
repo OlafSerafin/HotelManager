@@ -73,6 +73,7 @@ int main()
 					
 						system("cls");
 						FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
+						Opinia::tworzenieOpinii();
 						cout << "Nacisnij ESC, aby powrocic do MENU GLOWNEGO" << endl;
 						while (true) //POWROT DO MENU GLOWNEGO
 						{
@@ -83,8 +84,21 @@ int main()
 							}
 						}
 						break;
-					
 				case '5':
+					system("cls");
+					FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
+					cout << "Nacisnij ESC, aby powrocic do MENU GLOWNEGO" << endl;
+					while (true) //POWROT DO MENU GLOWNEGO
+					{
+						if (GetAsyncKeyState(VK_ESCAPE))
+						{
+							system("cls");
+							break;
+						}
+					}
+					break;
+					
+				case '6':
 					
 						system("cls");
 						FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));

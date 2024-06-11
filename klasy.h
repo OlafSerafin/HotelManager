@@ -19,8 +19,12 @@ public:
 class Opinia
 {
 	int id;
+	int iloscGwiazdek;
+	string komentarz;
 public:
-	Opinia(int id);
+	Opinia(int id, int iloscGwiazdek, string komentarz);
+	void tworzenieOpinii();
+	void odczytywanieOpini();
 };
 
 class Pokoj {

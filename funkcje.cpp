@@ -141,10 +141,29 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 		outputFile.close(); // Zamkniêcie pliku po zapisie
 	}
 }
-Opinia::Opinia()
+Opinia::Opinia(int id; int iloscGwiazdek; string komentarz)
 {
 	this->id = id;
+	this->iloscGwiazdek = iloscGwiazdek;
+	this->komentarz = komentarz;
+}
+void Opinia::tworzenieOpinii()
+{	
+	cout << "Podaj numer swojej rezerwacji: ";
+	cin >> id;
+	cout << "Ocen swoj pobyt w skali 1-5: ";
+	cin >> iloscGwiazdek;
+	cout << "Napisz komentarz (max. 100 znakow): ";
+	cin.getline(komentarz);
+	fstream file("opinie.txt", ios::out);
+	if (file.good())
+	{
 
+	}
+	else
+	{
+		cout << "Nie mozna aktualnie stworzyc opinii. Sprobuj ponownie pozniej";
+	}
 }
 
 Pokoj2::Pokoj2(int nr_pokoju)
