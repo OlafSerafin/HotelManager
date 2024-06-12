@@ -329,7 +329,7 @@ void tworzenieOpinii()
 	cout << "Ocen cene w skali 1-5: ";
 	cin >> cena;
 	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
-	ofstream file("plik.txt");
+	ofstream file("opinie.txt");
 	if (file.good())
 	{
 		file << "Ptaszki ladnie spiewaja";
