@@ -42,9 +42,13 @@ public:
 	int cena = 250;
 	Pokoj2(int nr_pokoju);
 	void wyszukajgoscia(int numer_rezerwacji);
-	string osoby[2];
-
-
+};
+class Pokoj3 :virtual Pokoj {
+public:
+	int nr_pokoju;
+	int cena = 375;
+	Pokoj3(int nr_pokoju);
+	void wyszukajgoscia(int numer_rezerwacji);
 };
 
 int konwersja(int dzien, int miesiac);//zamienia date na kolejny dzieñ roku

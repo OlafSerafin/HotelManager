@@ -99,16 +99,136 @@ void wyswietlanieRezerwacji() {
 	plik.open("rezerwacje.txt");
 	for (int i = 1;i <= id;i++) {
 		getline(plik,linia);
+
 	}
+	plik.close();
 	pokoj = static_cast<int>(linia[0]) - 48;
 
 	if(pokoj <=3){
 			Pokoj2 * pokoik = new Pokoj2(pokoj);
 			pokoik->wyszukajgoscia(id);
 			delete pokoik;
+			cout << "Lista gosci:\n";
+			ifstream plik2;
+			plik2.open("rezerwacje.txt");
+			for (int i = 1;i < id;i++) {
+				getline(plik2, linia);
+			}
+			plik2 >> linia;
+			for (int i = 0;i < 2;i++) {
+				plik2 >> linia;
+				cout << linia << " ";
+				plik2 >> linia;
+				cout << linia << endl;
+			}
+			plik2.close();
 	}
 
+	else if (pokoj <= 6) {
+		Pokoj3* pokoik = new Pokoj3(pokoj);
+		pokoik->wyszukajgoscia(id);
+		delete pokoik;
+		cout << "Lista gosci:\n";
+		ifstream plik2;
+		plik2.open("rezerwacje.txt");
+		for (int i = 1;i < id;i++) {
+			getline(plik2, linia);
+		}
+		plik2 >> linia;
+		for (int i = 0;i < 3;i++) {
+			plik2 >> linia;
+			cout << linia << " ";
+			plik2 >> linia;
+			cout << linia << endl;
+		}
+		plik2.close();
+	}
 }
+
+void dane(int dlugosc_pobytu, int cena) {
+	cout << "Ilosc dni: " << dlugosc_pobytu << std::endl;
+	cout << "Cena: " << dlugosc_pobytu * cena << std::endl;
+}
+void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
+	int cenazadzien = this->cena;
+	int przyjazd = 1;
+	int wyjazd =1;
+	string slowo;
+	std::ifstream fs; // DO OCZTYTU
+	string* c = new string;
+	*c = to_string(numer_rezerwacji) + ".txt";
+	fs.open(*c);
+	delete c;
+	bool znaleziono = 0;
+	char* str = nullptr;
+	cout << "\n\n\n";
+	if (fs.is_open()) {
+
+		while (!fs.eof()) {
+			//WYSZUKUJE KOLEJNE SLOWA
+			fs >> slowo;
+			if ((slowo[2] - 48)+10*(slowo[1]-48) + 100* (slowo[0] - 48) == numer_rezerwacji)
+			{
+				break;
+			}
+			
+			przyjazd++;
+		}
+		przyjazd /= 5;
+		while (!fs.eof()) {
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
+				break;
+			}
+			fs >> slowo;
+			wyjazd++;
+		}
+	}
+	else cout << "Cos poszlo ni tak :<";
+
+	fs.close();
+	dane(wyjazd - przyjazd - 1, cenazadzien);
+}
+
+void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
+	int cenazadzien = this->cena;
+	int przyjazd = 1;
+	int wyjazd = 1;
+	string slowo;
+	std::ifstream fs; // DO OCZTYTU
+	string* c = new string;
+	*c = to_string(numer_rezerwacji) + ".txt";
+	fs.open(*c);
+	delete c;
+	bool znaleziono = 0;
+	char* str = nullptr;
+	cout << "\n\n\n";
+	if (fs.is_open()) {
+
+		while (!fs.eof()) {
+			//WYSZUKUJE KOLEJNE SLOWA
+			fs >> slowo;
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) == numer_rezerwacji)
+			{
+				break;
+			}
+
+			przyjazd++;
+		}
+		przyjazd /= 5;
+		while (!fs.eof()) {
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
+				break;
+			}
+			fs >> slowo;
+			wyjazd++;
+		}
+	}
+	else cout << "Cos poszlo ni tak :<";
+
+	fs.close();
+	dane(wyjazd - przyjazd - 1, cenazadzien);
+}
+
 void tworzenieRezerwacji()
 {
 	int mp, dp, mw, dw, ig;
@@ -233,28 +353,10 @@ Pokoj2::Pokoj2(int nr_pokoju)
 { 
 	this->nr_pokoju = nr_pokoju;
 }
-	 
-
- void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
-	 string slowo;
-	 std::ifstream fs; // DO OCZTYTU
-	 string* c = new string;
-	 *c = to_string(numer_rezerwacji) + ".txt";
-	 fs.open(*c);
-	 delete c;
-	 bool znaleziono = 0;
-	 char* str = nullptr;
-	 cout << "\n\n\n";
-	 if (fs.is_open()) {
-
-		 while (!fs.eof()) {
-										//WYSZUKUJE KOLEJNE SLOWA
-			
-		 }
-		 //TUTAJ TJESZCE DO ZROBIENIA
-	 }
-	 else cout << "Cos poszlo ni tak :<";
- }
+Pokoj3::Pokoj3(int nr_pokoju) 
+{
+	this->nr_pokoju = nr_pokoju;
+}
  int konwersja(int dzien, int miesiac)
  {
 	 int x{};
