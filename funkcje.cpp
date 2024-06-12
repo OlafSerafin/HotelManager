@@ -271,8 +271,11 @@ void tworzenieRezerwacji()
 		}
 		else cout << "Blad!" << endl;
 		int ID = przechwytywanieID();
-		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dp, dw);
+		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
 		delete r;
+		cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
+		cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
+		cout << "Twój numer rezerwacji: " << ID << endl;
 
 	}
 
