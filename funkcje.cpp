@@ -329,18 +329,17 @@ void tworzenieOpinii()
 	cout << "Ocen cene w skali 1-5: ";
 	cin >> cena;
 	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
-	fstream file;
-	file.open("opinie.txt", ios::out);
-
+	ofstream file;
+	file.open("opinie.txt");
 	if (file.good())
 	{
-		file << opinia;
-		file.close();
+		file << "Ptaszki ladnie spiewaja" << endl;
 	}
 	else
 	{
-		cout << "Nie mozna aktualnie stworzyc opinii. Sprobuj ponownie pozniej";
+		cout << "Nie mozna aktualnie udzielic opinii. Sprobuj ponownie pozniej." << endl;
 	}
+
 	delete opinia;
 }
 

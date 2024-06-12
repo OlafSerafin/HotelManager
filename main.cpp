@@ -87,7 +87,6 @@ int main()
 			{
 				system("cls");
 				FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
-				tworzenieOpinii();
 				cout << "Nacisnij ESC, aby powrocic" << endl;
 				while (true) //POWROT DO MENU GLOWNEGO
 				{
@@ -122,10 +121,7 @@ int main()
 				}
 				break;
 			}
-			else
-			{
-				cout << "Niepoprawny klawisz. Sprobuj jeszcze raz" << endl;
-			}
+			
 		}
 
 
