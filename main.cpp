@@ -123,7 +123,9 @@ int main()
 						}
 						break;
 				default:
-					break;
+					cout << "Niepoprawny klawisz. Sprobuj jeszcze raz.";
+					Sleep(3000);
+					continue;
 				}
 					
 			
