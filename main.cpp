@@ -18,8 +18,7 @@ int main()
 			cout << "Zobacz opinie - 5" << endl;
 			cout << "Wyjscie - 6" << endl;
 			znak = _getch();
-			while (true)
-			{
+			
 				switch (znak) {
 				case '1': //PO NACISNIECIU KLAWISZA 1 PRZECHODZI DO OPCJI PRZYPISANEJ KLAWISZOWI, ANALOGICZNIE DLA RESZTY
 					
@@ -124,6 +123,6 @@ int main()
 					break;
 				}
 					
-			}
+			
 		}
 	}
