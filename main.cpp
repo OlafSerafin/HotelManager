@@ -67,6 +67,7 @@ int main()
 								break;
 							}
 						}
+						system("cls");
 						break;
 					
 				case '4':
@@ -83,6 +84,7 @@ int main()
 								break;
 							}
 						}
+						system("cls");
 						break;
 				case '5':
 					system("cls");
@@ -96,6 +98,7 @@ int main()
 							break;
 						}
 					}
+					system("cls");
 					break;
 					
 				case '6':
