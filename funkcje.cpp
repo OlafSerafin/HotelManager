@@ -329,18 +329,17 @@ void tworzenieOpinii()
 	cout << "Ocen cene w skali 1-5: ";
 	cin >> cena;
 	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
-	ofstream file;
-	file.open("opinie.txt");
+	ofstream file("plik.txt");
 	if (file.good())
 	{
-		file << "Ptaszki ladnie spiewaja" << endl;
+		file << "Ptaszki ladnie spiewaja";
 	}
 	else
 	{
 		cout << "Nie mozna aktualnie udzielic opinii. Sprobuj ponownie pozniej." << endl;
 	}
-
 	delete opinia;
+	file.close();
 }
 
 Pokoj2::Pokoj2(int nr_pokoju)
