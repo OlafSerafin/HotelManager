@@ -18,10 +18,9 @@ public:
 };
 class Opinia
 {
-	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
+	int id, ocena;
 public:
-	Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena);
-	void odczytywanieOpini();
+	Opinia(int id, int ocena);
 };
 
 class Pokoj {

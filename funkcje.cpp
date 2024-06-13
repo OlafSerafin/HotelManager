@@ -341,44 +341,34 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 	}
 }
 Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
-Opinia::Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena)
+
+Opinia::Opinia(int id, int ocena)
 {
 	this->id = id;
-	this->caloksztalt = caloksztalt;
-	this->czystosc = czystosc;
-	this->obsluga = obsluga;
-	this->lokalizacja = lokalizacja;
-	this->cena = cena;
+	this->ocena = ocena;
 }
 void tworzenieOpinii()
 {	
-	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
-	cout << "Podaj numer swojej rezerwacji: ";
+	int id{}, ocena{};
+	cout << "Podaj numer rezerwacji: ";
 	cin >> id;
-	cout << "Ocen swoj pobyt w skali 1-5: ";
-	cin >> caloksztalt;
-	cout << "Ocen czystosc pokoju w skali 1-5: ";
-	cin >> czystosc;
-	cout << "Ocen obsluge w skali 1-5: ";
-	cin >> obsluga;
-	cout << "Ocen lokalizacje w skali 1-5: ";
-	cin >> lokalizacja;
-	cout << "Ocen cene w skali 1-5: ";
-	cin >> cena;
-	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
+	cout << "Ocen swoj pobyt w skali 1-5";
+	cin >> ocena;
+	Opinia* opinia1 = new Opinia(id, ocena);
 	fstream file;
 	file.open("opinie.txt", ios::out | ios::app);
 	if (file.good())
-	{
-		cout << "Otwarto plik" << endl;
-		file << "Nie rozumiem dlaczego to nie dzia³a";
+	{	
+		file << "Kwiatki ladnie pachna";
+		cout << "Dodano opinie" << endl;
 	}
 	else
 	{
 		cout << "Nie mozna aktualnie udzielic opinii. Sprobuj ponownie pozniej." << endl;
 	}
-	delete opinia;
+	
 	file.close();
+	delete opinia1;
 }
 
 Pokoj2::Pokoj2(int nr_pokoju)
