@@ -64,17 +64,17 @@ int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob)
 
 int przechwytywanieID()
 {
-	char id{};
+	string id{};
 	fstream plik;
 	plik.open("id.txt", ios::in);
 	if (plik.good())
 	{
-		plik.get(id);
+		getline(plik,id);
 		plik.close();
 	}
 	else
 		cout << "Brak dostepu do pliku!" << endl;
-	int ID = id - '0';
+	int ID = stoi(id);
 
 	ID++;
 
@@ -252,24 +252,60 @@ void tworzenieRezerwacji()
 		cout << "Brak dostepnych pokoi :("<<endl;
 	else
 	{
+		cout << "Pokoj nr " << pokoj << " jest wolny" << endl;
+
+		if (pokoj <= 3)
+		{
+			Pokoj13 p;
+			p.zapis(ig, pokoj);
+		}
+		else if (pokoj <= 6)
+		{
+			Pokoj46 p;
+			p.zapis(ig, pokoj);
+		}
+		else if (pokoj <= 9)
+		{
+			Pokoj79 p;
+			p.zapis(ig, pokoj);
+		}
+		else cout << "Blad!" << endl;
 		int ID = przechwytywanieID();
-		Rezerwacja* rezerwacja = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
-		delete rezerwacja;
+		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
+		delete r;
+		cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
+		cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
+		cout << "Twój numer rezerwacji: " << ID << endl;
+
 	}
 
 }
+
 
 Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 	ID(id),numerPokoju(nrp), iloscOsob(ilosc), dataPrzyjazdu(dp), dataWyjazdu(dw) 
 {
 	string filename = to_string(nrp) + ".txt";
+	string newContent{};
+	if (id < 10)
+	{
+		newContent = "00"+to_string(id);
+	}
+	else if (id < 100)
+	{
+		newContent = "0" + to_string(id);
+	}
+	else
+	{
+		newContent = to_string(id);
+	}
 	for (int i = dp; i <= dw; i++)
 	{
 		vector<string> lines;
 		string line;
 		int lineNumberToEdit = i;// Numer linii, któr¹ chcemy edytowaæ (np. 2 oznacza trzeci¹ liniê, indeksy od 0)
 		lineNumberToEdit--;
-		string newContent = to_string(id);
+		
 
 		// Otwieranie pliku do odczytu
 		ifstream inputFile(filename);
@@ -304,6 +340,7 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 		outputFile.close(); // Zamkniêcie pliku po zapisie
 	}
 }
+Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
 Opinia::Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena)
 {
 	this->id = id;
@@ -426,4 +463,118 @@ Pokoj3::Pokoj3(int nr_pokoju)
 	 int przyjazd = konwersja(dp, mp);
 	 int wyjazd = konwersja(dw, mw);
 	 return wyjazd - przyjazd;
+ }
+ 
+ void Pokoj13::zapis(int ig, int nrp)
+ {
+	 Gosc g1;
+	 Gosc g2;
+	 string imie, nazwisko;
+	 cout << "Podaj imie pierwszego goscia: ";
+	 cin >> imie;
+	 cout << "Podaj nazwisko pierwszego goscia: ";
+	 cin >> nazwisko;
+	 g1.imie = imie;
+	 g1.nazwisko = nazwisko;
+	 if (ig > 1)
+	 {
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+	 }
+	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
+	 if (rezerwacje.good())
+	 {
+		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << endl;
+	 }
+	 else cout << "Blad!" << endl;
+ }
+
+ void Pokoj46::zapis(int ig, int nrp)
+ {
+	 Gosc g1;
+	 Gosc g2;
+	 Gosc g3;
+	 string imie, nazwisko;
+	 cout << "Podaj imie pierwszego goscia: ";
+	 cin >> imie;
+	 cout << "Podaj nazwisko pierwszego goscia: ";
+	 cin >> nazwisko;
+	 g1.imie = imie;
+	 g1.nazwisko = nazwisko;
+	 if (ig >= 2)
+	 {
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+	 }
+	 if (ig == 3)
+	 {
+		 cout << "Podaj imie trzeciego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko trzeciego goscia: ";
+		 cin >> nazwisko;
+		 g3.imie = imie;
+		 g3.nazwisko = nazwisko;
+	 }
+	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
+	 if (rezerwacje.good())
+	 {
+		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << " " << g3.imie << " " << g3.nazwisko << endl;
+	 }
+	 else cout << "Blad!" << endl;
+ }
+
+ void Pokoj79::zapis(int ig, int nrp)
+ {
+	 Gosc g1;
+	 Gosc g2;
+	 Gosc g3;
+	 Gosc g4;
+	 string imie, nazwisko;
+	 cout << "Podaj imie pierwszego goscia: ";
+	 cin >> imie;
+	 cout << "Podaj nazwisko pierwszego goscia: ";
+	 cin >> nazwisko;
+	 g1.imie = imie;
+	 g1.nazwisko = nazwisko;
+	 if (ig >= 2)
+	 {
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+	 }
+	 if (ig >= 3)
+	 {
+		 cout << "Podaj imie trzeciego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko trzeciego goscia: ";
+		 cin >> nazwisko;
+		 g3.imie = imie;
+		 g3.nazwisko = nazwisko;
+	 }
+	 if (ig == 4)
+	 {
+		 cout << "Podaj imie czwartego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko czwartego goscia: ";
+		 cin >> nazwisko;
+		 g4.imie = imie;
+		 g4.nazwisko = nazwisko;
+	 }
+	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
+	 if (rezerwacje.good())
+	 {
+		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << " " << g3.imie << " " << g3.nazwisko << " " << g4.imie << " " << g4.nazwisko << endl;
+	 }
+	 else cout << "Blad!" << endl;
  }

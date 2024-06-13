@@ -31,9 +31,41 @@ public:
 	int id;
 	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
 	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
+	
 
 
 };
+
+class Pokoje
+{
+	virtual void zapis(int ig, int nrp) = 0;
+};
+class Gosc
+{
+public:
+	string imie;
+	string nazwisko;
+	Gosc(string i, string n);
+};
+
+class Pokoj13 : virtual Pokoje
+{
+public:
+	void zapis(int ig, int nrp);
+};
+
+class Pokoj46 : virtual Pokoje
+{
+public:
+	void zapis(int ig, int nrp);
+};
+
+class Pokoj79 : virtual Pokoje
+{
+public:
+	void zapis(int ig, int nrp);
+};
+
 
 
 class Pokoj2 : virtual Pokoj {
