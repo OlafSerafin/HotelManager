@@ -332,6 +332,7 @@ void tworzenieOpinii()
 	ofstream file("opinie.txt");
 	if (file.good())
 	{
+		cout << "Otwarto plik" << endl;
 		file << "Ptaszki ladnie spiewaja";
 	}
 	else
