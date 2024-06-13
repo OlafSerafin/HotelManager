@@ -343,28 +343,40 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 }
 Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
 
-Opinia::Opinia(int id, int ocena, string komentarz)
+Opinia::Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena)
 {
 	this->id = id;
-	this->ocena = ocena;
-	this->komentarz = komentarz;
+	this->caloksztalt = caloksztalt;
+	this->czystosc = czystosc;
+	this->obsluga = obsluga;
+	this->lokalizacja = lokalizacja;
+	this->cena = cena;
+}
+Opinia::~Opinia()
+{
+
 }
 void tworzenieOpinii()
 {	
-	int numer_rezerwacji{}, gwiazdki{};
-	string komentarz;
+	int numer_rezerwacji{}, caloksztalt{}, czystosc{}, obsluga{}, lokalizacja{}, cena{};
 	cout << "Podaj numer rezerwacji: ";
 	cin >> numer_rezerwacji;
 	cout << "Ocen swoj pobyt w skali 1-5: ";
-	cin >> gwiazdki;
-	cout << "Opisz krotko swoj pobyt: ";
-	cin >> komentarz;
-	Opinia opinia = Opinia(numer_rezerwacji, gwiazdki, komentarz);
+	cin >> caloksztalt;
+	cout << "Ocen czystosc w skali 1-5: ";
+	cin >> czystosc;
+	cout << "Ocen obsluge w skali 1-5: ";
+	cin >> obsluga;
+	cout << "Ocen lokalizacje w skali 1-5: ";
+	cin >> lokalizacja;
+	cout << "Ocen cene w skali 1-5: ";
+	cin >> cena;
+	Opinia opinia = Opinia(numer_rezerwacji, caloksztalt, czystosc, obsluga, lokalizacja, cena);
 	fstream file;
 	file.open("opinie.txt", ios::out | ios::app);
 	if (file.good())
 	{	
-		file<<opinia.id<<" " <<opinia.ocena<< endl;
+		file<<opinia.id<<" " <<opinia.caloksztalt<<" " << opinia.czystosc <<" " << opinia.obsluga <<" "<< opinia.lokalizacja << " " << opinia.cena << endl;
 		cout << "Dodano opinie" << endl;
 	}
 	else
@@ -380,6 +392,10 @@ Pokoj2::Pokoj2(int nr_pokoju)
 	this->nr_pokoju = nr_pokoju;
 }
 Pokoj3::Pokoj3(int nr_pokoju) 
+{
+	this->nr_pokoju = nr_pokoju;
+}
+Pokoj4::Pokoj4(int nr_pokoju)
 {
 	this->nr_pokoju = nr_pokoju;
 }

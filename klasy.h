@@ -19,9 +19,8 @@ public:
 class Opinia
 {
 public:
-	int id, ocena;
-	string komentarz;
-	Opinia(int id, int ocena, string komentarz);
+	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
+	Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena);
 	~Opinia();
 };
 
@@ -31,7 +30,7 @@ class Pokoj {
 public:
 	int id;
 	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
-	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
+	virtual void wyszukajGoscia(int numer_rezerwacji) = 0;
 	
 
 
@@ -81,6 +80,13 @@ public:
 	int nr_pokoju;
 	int cena = 375;
 	Pokoj3(int nr_pokoju);
+	void wyszukajgoscia(int numer_rezerwacji);
+};
+class Pokoj4 : virtual Pokoj {
+public:
+	int nr_pokoju;
+	int cena = 500;
+	Pokoj4(int nr_pokoju);
 	void wyszukajgoscia(int numer_rezerwacji);
 };
 
