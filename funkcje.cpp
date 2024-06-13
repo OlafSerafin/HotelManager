@@ -364,7 +364,7 @@ void tworzenieOpinii()
 	file.open("opinie.txt", ios::out | ios::app);
 	if (file.good())
 	{	
-		file<<opinia.id<<" " <<opinia.ocena<<opinia.komentarz<< endl;
+		file<<opinia.id<<" " <<opinia.ocena<< endl;
 		cout << "Dodano opinie" << endl;
 	}
 	else
