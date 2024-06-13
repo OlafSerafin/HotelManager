@@ -30,7 +30,7 @@ class Pokoj {
 public:
 	int id;
 	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
-	virtual void wyszukajGoscia(int numer_rezerwacji) = 0;
+	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
 	
 
 

@@ -125,7 +125,7 @@ void wyswietlanieRezerwacji() {
 	}
 
 	else if (pokoj <= 6) {
-		Pokoj3* pokoik = new Pokoj3(pokoj);
+		Pokoj3 *pokoik = new Pokoj3(pokoj);
 		pokoik->wyszukajgoscia(id);
 		delete pokoik;
 		cout << "Lista gosci:\n";
@@ -228,7 +228,46 @@ void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 	fs.close();
 	dane(wyjazd - przyjazd - 1, cenazadzien);
 }
+void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
+{
+	int cenazadzien = this->cena;
+	int przyjazd = 1;
+	int wyjazd = 1;
+	string slowo;
+	std::ifstream fs; // DO OCZTYTU
+	string* c = new string;
+	*c = to_string(numer_rezerwacji) + ".txt";
+	fs.open(*c);
+	delete c;
+	bool znaleziono = 0;
+	char* str = nullptr;
+	cout << "\n\n\n";
+	if (fs.is_open()) {
 
+		while (!fs.eof()) {
+			//WYSZUKUJE KOLEJNE SLOWA
+			fs >> slowo;
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) == numer_rezerwacji)
+			{
+				break;
+			}
+
+			przyjazd++;
+		}
+		przyjazd /= 5;
+		while (!fs.eof()) {
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
+				break;
+			}
+			fs >> slowo;
+			wyjazd++;
+		}
+	}
+	else cout << "Cos poszlo ni tak :<";
+
+	fs.close();
+	dane(wyjazd - przyjazd - 1, cenazadzien);
+}
 void tworzenieRezerwacji()
 {
 	int mp, dp, mw, dw, ig;
