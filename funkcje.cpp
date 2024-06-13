@@ -366,11 +366,12 @@ void tworzenieOpinii()
 	cout << "Ocen cene w skali 1-5: ";
 	cin >> cena;
 	Opinia* opinia = new Opinia(id, caloksztalt, czystosc, obsluga, lokalizacja, cena);
-	ofstream file("opinie.txt");
+	fstream file;
+	file.open("opinie.txt", ios::out | ios::app);
 	if (file.good())
 	{
 		cout << "Otwarto plik" << endl;
-		file << "Ptaszki ladnie spiewaja";
+		file << "Nie rozumiem dlaczego to nie dzia³a";
 	}
 	else
 	{
