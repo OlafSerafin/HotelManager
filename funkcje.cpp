@@ -269,7 +269,8 @@ void tworzenieRezerwacji()
 			Pokoj79 p;
 			p.zapis(ig, pokoj);
 		}
-		else cout << "Blad!" << endl;
+		else 
+			cout << "Blad!" << endl;
 		int ID = przechwytywanieID();
 		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
 		delete r;
@@ -342,33 +343,36 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 }
 Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
 
-Opinia::Opinia(int id, int ocena)
+Opinia::Opinia(int id, int ocena, string komentarz)
 {
 	this->id = id;
 	this->ocena = ocena;
+	this->komentarz = komentarz;
 }
 void tworzenieOpinii()
 {	
-	int id{}, ocena{};
+	int numer_rezerwacji{}, gwiazdki{};
+	string komentarz;
 	cout << "Podaj numer rezerwacji: ";
-	cin >> id;
-	cout << "Ocen swoj pobyt w skali 1-5";
-	cin >> ocena;
-	Opinia* opinia1 = new Opinia(id, ocena);
+	cin >> numer_rezerwacji;
+	cout << "Ocen swoj pobyt w skali 1-5: ";
+	cin >> gwiazdki;
+	cout << "Opisz krotko swoj pobyt: ";
+	cin >> komentarz;
+	Opinia opinia = Opinia(numer_rezerwacji, gwiazdki, komentarz);
 	fstream file;
 	file.open("opinie.txt", ios::out | ios::app);
 	if (file.good())
 	{	
-		file << "Kwiatki ladnie pachna";
+		file<<opinia.id<<" " <<opinia.ocena<<opinia.komentarz<< endl;
 		cout << "Dodano opinie" << endl;
 	}
 	else
 	{
-		cout << "Nie mozna aktualnie udzielic opinii. Sprobuj ponownie pozniej." << endl;
+		cout << "Nie mozna aktualnie dodac opinii. Sprobuj ponownie pozniej." << endl;
 	}
 	
 	file.close();
-	delete opinia1;
 }
 
 Pokoj2::Pokoj2(int nr_pokoju)
@@ -481,7 +485,8 @@ Pokoj3::Pokoj3(int nr_pokoju)
 	 {
 		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << endl;
 	 }
-	 else cout << "Blad!" << endl;
+	 else 
+		 cout << "Blad!" << endl;
  }
 
  void Pokoj46::zapis(int ig, int nrp)
@@ -519,7 +524,8 @@ Pokoj3::Pokoj3(int nr_pokoju)
 	 {
 		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << " " << g3.imie << " " << g3.nazwisko << endl;
 	 }
-	 else cout << "Blad!" << endl;
+	 else 
+		 cout << "Blad!" << endl;
  }
 
  void Pokoj79::zapis(int ig, int nrp)

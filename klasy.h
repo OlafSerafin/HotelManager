@@ -18,9 +18,11 @@ public:
 };
 class Opinia
 {
-	int id, ocena;
 public:
-	Opinia(int id, int ocena);
+	int id, ocena;
+	string komentarz;
+	Opinia(int id, int ocena, string komentarz);
+	~Opinia();
 };
 
 class Pokoj {
