@@ -13,9 +13,7 @@ int main()
 		cout << "Zarezerwuj pokoj - 1" << endl;
 		cout << "Zmien rezerwacje - 2" << endl;
 		cout << "Wyswietl rezerwacje - 3" << endl;
-		cout << "Ocen swoj pobyt - 4" << endl;
-		cout << "Zobacz opinie - 5" << endl;
-		cout << "Wyjscie - 6" << endl;
+		cout << "Wyjscie - 4" << endl;
 		while (true)
 		{
 			if (GetAsyncKeyState('1') & 0x8000)
@@ -67,39 +65,6 @@ int main()
 				break;
 			}
 			else if (GetAsyncKeyState('4') & 0x8000)
-			{
-				system("cls");
-				FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
-				tworzenieOpinii();
-				cout << "Nacisnij ESC, aby powrocic" << endl;
-				while (true) //POWROT DO MENU GLOWNEGO
-				{
-					if (GetAsyncKeyState(VK_ESCAPE))
-					{
-						system("cls");
-						break;
-					}
-				}
-				system("cls");
-				break;
-			}
-			else if (GetAsyncKeyState('5') & 0x8000)
-			{
-				system("cls");
-				FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
-				cout << "Nacisnij ESC, aby powrocic" << endl;
-				while (true) //POWROT DO MENU GLOWNEGO
-				{
-					if (GetAsyncKeyState(VK_ESCAPE))
-					{
-						system("cls");
-						break;
-					}
-				}
-				system("cls");
-				break;
-			}
-			else if (GetAsyncKeyState('6') & 0x8000)
 			{
 				system("cls");
 				FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));

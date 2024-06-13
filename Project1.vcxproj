@@ -144,7 +144,6 @@
     <Text Include="8.txt" />
     <Text Include="9.txt" />
     <Text Include="id.txt" />
-    <Text Include="opinie.txt" />
     <Text Include="rezerwacje.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

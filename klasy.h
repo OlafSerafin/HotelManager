@@ -16,13 +16,6 @@ class Rezerwacja
 public:
 	Rezerwacja(int id,int nrp, int ilosc, int dp, int dw);
 };
-class Opinia
-{
-public:
-	int id, caloksztalt, czystosc, obsluga, lokalizacja, cena;
-	Opinia(int id, int caloksztalt, int czystosc, int obsluga, int lokalizacja, int cena);
-	~Opinia();
-};
 
 class Pokoj {
 
