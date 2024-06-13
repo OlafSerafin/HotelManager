@@ -92,3 +92,4 @@ void tworzenieOpinii();
 int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ
 
 bool sprawdzaniePokoju(int p, int w, int nrPokoju);
+int sprawdzaniePoprawnosciDaty(int dp, int dw, int mp, int mw);
