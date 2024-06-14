@@ -102,6 +102,7 @@ void wyswietlanieRezerwacji() {
 
 	}
 	plik.close();
+	
 	pokoj = static_cast<int>(linia[0]) - 48;
 
 	if(pokoj <=3){
@@ -149,7 +150,7 @@ void dane(int dlugosc_pobytu, int cena) {
 	cout << "Ilosc dni: " << dlugosc_pobytu << std::endl;
 	cout << "Cena: " << dlugosc_pobytu * cena << std::endl;
 }
-void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
+void Pokoj::wyszukajgoscia(int numer_rezerwacji) {
 	int cenazadzien = this->cena;
 	int przyjazd = 1;
 	int wyjazd =1;
@@ -189,6 +190,49 @@ void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
 	dane(wyjazd - przyjazd - 1, cenazadzien);
 }
 
+void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
+	int cenazadzien = this->cena;
+	int przyjazd = 1;
+	int wyjazd =1;
+	string slowo;
+	std::ifstream fs; // DO OCZTYTU
+	string* c = new string;
+	*c = to_string(this->nr_pokoju) + ".txt";
+
+	fs.open(*c);
+	delete c;
+	bool znaleziono = 0;
+	char* str = nullptr;
+	cout << "\n\n\n";
+	if (fs.is_open()) {
+
+		while (!fs.eof()) {
+			//WYSZUKUJE KOLEJNE SLOWA
+			fs >> slowo;
+			if ((slowo[2] - 48)+10*(slowo[1]-48) + 100* (slowo[0] - 48) == numer_rezerwacji)
+			{
+				break;
+			}
+			przyjazd++;
+		}
+		wyjazd = przyjazd;
+		cout << " PRZYJAZD: " << przyjazd;
+		cout << "\n\n DZIEN PRZYJAZDU: MIESIAC - " << (przyjazd/30) << ", DZIEN - "<< przyjazd*(29/30) <<  "\n\n";
+			while (!fs.eof()) {
+			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
+				break;
+			}
+			fs >> slowo;
+			wyjazd++;
+		}
+			cout << "\n\n DZIEN DZIEN ODJAZDU: " << konwersja(wyjazd, wyjazd/12)<< "\n\n";
+	}
+	else cout << "Cos poszlo ni tak :<";
+
+	fs.close();
+	dane(wyjazd - przyjazd, cenazadzien);
+}
+
 void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 	int cenazadzien = this->cena;
 	int przyjazd = 1;
@@ -226,7 +270,7 @@ void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 	else cout << "Cos poszlo ni tak :<";
 
 	fs.close();
-	dane(wyjazd - przyjazd - 1, cenazadzien);
+	dane(wyjazd - przyjazd, cenazadzien);
 }
 void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 {
@@ -271,29 +315,31 @@ void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 void tworzenieRezerwacji()
 {
 	int mp{}, dp{}, mw{}, dw{}, ig{};
-	cout << "Podaj miesiac przyjazdu: ";
-	cin >> mp;
-	cout << "Podaj dzien przyjazdu: ";
-	cin >> dp;
-	cout << "Podaj miesiac wyjazdu: ";
-	try
-	{
-		cin >> mw;
+	while (true) {
+		
+		cout << "Podaj miesiac przyjazdu: ";
+		cin >> mp;
+		cout << "Podaj dzien przyjazdu: ";
+		cin >> dp;
+		try
+		{
+			cout << "Podaj miesiac wyjazdu: ";
+			cin >> mw;
+			cout << "Podaj miesiac wyjazdu: ";
+			cin >> dw;
+
+			sprawdzaniePoprawnosciDaty(dp, dw, mp, mw);
+		}
+		catch (exception& e)
+		{
+			cout << e.what() << endl;
+			Sleep(2000);
+			system("cls");
+			continue;
+		}
+		break;
 	}
-	catch (exception& e)
-	{
-		cout << e.what();
-	}
-	cout << "Podaj dzien wyjazdu: ";
-	try
-	{
-		cin >> dw;
-	}
-	catch (exception& e1)
-	{
-		cout << e1.what();
-	}
-	sprawdzaniePoprawnosciDaty(dp, dw, mp, mw);//To jest do poprawy
+//To jest do poprawy
 	cout << "Podaj ilosc gosci: ";
 	cin >> ig;
 	
@@ -399,15 +445,75 @@ Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
 Pokoj2::Pokoj2(int nr_pokoju)
 { 
 	this->nr_pokoju = nr_pokoju;
+	this->cena = 250;
 }
 Pokoj3::Pokoj3(int nr_pokoju) 
 {
 	this->nr_pokoju = nr_pokoju;
+	this ->cena =375;
 }
 Pokoj4::Pokoj4(int nr_pokoju)
 {
 	this->nr_pokoju = nr_pokoju;
+		this->cena = 500;
 }
+
+int konwersja_na_miesiac(int dzien_roku) {
+
+	//SMIERC
+	if (dzien_roku<=31)
+		return 1;
+	else if (dzien_roku <= 59)
+		return 2;
+	else if (dzien_roku <= 90)
+		return 3;
+	else if (dzien_roku <= 120)
+		return 4;
+	else if (dzien_roku <= 151)
+		return 5;
+	else if (dzien_roku <= 181)
+		return 6;
+	else if (dzien_roku <= 212)
+		return 7;
+	else if (dzien_roku <= 243)
+		return 8;
+	else if (dzien_roku <= 273)
+		return 9;
+	else if (dzien_roku <= 304)
+		return 10;
+	else if (dzien_roku <= 334)
+		return 11;
+	else if (dzien_roku <= 365)
+		return 12;
+
+}
+
+int konwersja_na_dzien(int dzien_roku) {
+	if (dzien_roku <= 31)
+		return dzien_roku;
+	else if (dzien_roku <= 59)
+		return dzien_roku -31;
+	else if (dzien_roku <= 90)
+		return dzien_roku - 59;
+	else if (dzien_roku <= 120)
+		return dzien_roku - 90;
+	else if (dzien_roku <= 151)
+		return dzien_roku -120;
+	else if (dzien_roku <= 181)
+		return dzien_roku -151;
+	else if (dzien_roku <= 212)
+		return dzien_roku - 181;
+	else if (dzien_roku <= 243)
+		return dzien_roku - 212;
+	else if (dzien_roku <= 273)
+		return dzien_roku - 243;
+	else if (dzien_roku <= 304)
+		return dzien_roku -273;
+	else if (dzien_roku <= 334)
+		return dzien_roku - 304;
+	else if (dzien_roku <= 365)
+		return dzien_roku - 334;
+
  int konwersja(int dzien, int miesiac)
  {
 	 int x{};
@@ -604,7 +710,7 @@ Pokoj4::Pokoj4(int nr_pokoju)
  {
 	 if ((mw - mp < 0) || (mw == mp && dw - dp < 0))
 	 {
-		 throw runtime_error("Niepoprawne dane");
+		 throw runtime_error("Niepoprawne dane\nWprowadz dane jeszce raz");
 	 }
 	 return 1;
  }

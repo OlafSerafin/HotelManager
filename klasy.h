@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <conio.h>
+#include <windows.h>
 using namespace std;
 
 class Rezerwacja
@@ -21,6 +22,7 @@ class Pokoj {
 
 
 public:
+	int cena;
 	int id;
 	int rezerawcja[6] = {}; // TABLICA W KTOREJ S¥ PO KOLEI : DZIEN PRZYJAZDU, MIESIAC RRZYJAZDU, ROK PRZYJAZDU, DZIEN ODJAZDU, MIESIAC ODJAZDU, ROK ODJAZDU
 	virtual void wyszukajgoscia(int numer_rezerwacji) = 0;
@@ -61,21 +63,18 @@ public:
 class Pokoj2 : virtual Pokoj {
 public:
 	int nr_pokoju;
-	int cena = 250;
 	Pokoj2(int nr_pokoju);
 	void wyszukajgoscia(int numer_rezerwacji);
 };
 class Pokoj3 :virtual Pokoj {
 public:
 	int nr_pokoju;
-	int cena = 375;
 	Pokoj3(int nr_pokoju);
 	void wyszukajgoscia(int numer_rezerwacji);
 };
 class Pokoj4 : virtual Pokoj {
 public:
 	int nr_pokoju;
-	int cena = 500;
 	Pokoj4(int nr_pokoju);
 	void wyszukajgoscia(int numer_rezerwacji);
 };
