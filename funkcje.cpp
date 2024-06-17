@@ -1,4 +1,5 @@
 #include "klasy.h"
+using namespace std;
 int ID = 1;
 
 bool sprawdzaniePokoju(int p, int w, int nrPokoju)
@@ -22,7 +23,7 @@ bool sprawdzaniePokoju(int p, int w, int nrPokoju)
 		pokoj.close();
 
 	}
-	else cout << "Blad!" << endl;
+	else std::cout << "Blad!" << endl;
 	if (licznik == 0)
 		return 1;
 	else
@@ -73,7 +74,7 @@ int przechwytywanieID()
 		plik.close();
 	}
 	else
-		cout << "Brak dostepu do pliku!" << endl;
+		std::cout << "Brak dostepu do pliku!" << endl;
 	int ID = stoi(id);
 
 	ID++;
@@ -84,7 +85,7 @@ int przechwytywanieID()
 		plik << ID;
 	}
 	else
-		cout << "Brak dostepu do pliku!" << endl;
+		std::cout << "Brak dostepu do pliku!" << endl;
 	
 	return ID;
 }
@@ -93,8 +94,8 @@ void wyswietlanieRezerwacji() {
 	string linia;
 	int id;
 	int pokoj;
-	cout << "Podaj numer id: ";
-	cin >> id;
+	std::cout << "Podaj numer id: ";
+	std::cin >> id;
 	ifstream plik;
 	plik.open("rezerwacje.txt");
 	for (int i = 1;i <= id;i++) {
@@ -104,12 +105,13 @@ void wyswietlanieRezerwacji() {
 	plik.close();
 	
 	pokoj = static_cast<int>(linia[0]) - 48;
+	std::cout << "Numer pokoju " << pokoj << endl;
 
 	if(pokoj <=3){
 			Pokoj2 * pokoik = new Pokoj2(pokoj);
 			pokoik->wyszukajgoscia(id);
 			delete pokoik;
-			cout << "Lista gosci:\n";
+			std::cout << "Lista gosci:\n";
 			ifstream plik2;
 			plik2.open("rezerwacje.txt");
 			for (int i = 1;i < id;i++) {
@@ -118,9 +120,11 @@ void wyswietlanieRezerwacji() {
 			plik2 >> linia;
 			for (int i = 0;i < 2;i++) {
 				plik2 >> linia;
-				cout << linia << " ";
-				plik2 >> linia;
-				cout << linia << endl;
+				if (linia[0] != '0') {
+					std::cout << linia << " ";
+					plik2 >> linia;
+					std::cout << linia << endl;
+				}
 			}
 			plik2.close();
 	}
@@ -129,7 +133,7 @@ void wyswietlanieRezerwacji() {
 		Pokoj3 *pokoik = new Pokoj3(pokoj);
 		pokoik->wyszukajgoscia(id);
 		delete pokoik;
-		cout << "Lista gosci:\n";
+		std::cout << "Lista gosci:\n";
 		ifstream plik2;
 		plik2.open("rezerwacje.txt");
 		for (int i = 1;i < id;i++) {
@@ -138,56 +142,43 @@ void wyswietlanieRezerwacji() {
 		plik2 >> linia;
 		for (int i = 0;i < 3;i++) {
 			plik2 >> linia;
-			cout << linia << " ";
+			if (linia[0] != '0') {
+				std::cout << linia << " ";
+				plik2 >> linia;
+				std::cout << linia << endl;
+			}
+		}
+		plik2.close();
+	}
+	else if (pokoj <= 9)
+	{
+		Pokoj4* pokoik = new Pokoj4(pokoj);
+		pokoik->wyszukajgoscia(id);
+		delete pokoik;
+		std::cout << "Lista gosci:\n";
+		ifstream plik2;
+		plik2.open("rezerwacje.txt");
+		for (int i = 1;i < id;i++) {
+			getline(plik2, linia);
+		}
+		plik2 >> linia;
+		for (int i = 0;i < 4;i++) {
 			plik2 >> linia;
-			cout << linia << endl;
+			if (linia[0] != '0') {
+				std::cout << linia << " ";
+				plik2 >> linia;
+				std::cout << linia << endl;
+			}
 		}
 		plik2.close();
 	}
 }
 
-void dane(int dlugosc_pobytu, int cena) {
-	cout << "Ilosc dni: " << dlugosc_pobytu << std::endl;
-	cout << "Cena: " << dlugosc_pobytu * cena << std::endl;
-}
-void Pokoj::wyszukajgoscia(int numer_rezerwacji) {
-	int cenazadzien = this->cena;
-	int przyjazd = 1;
-	int wyjazd =1;
-	string slowo;
-	std::ifstream fs; // DO OCZTYTU
-	string* c = new string;
-	*c = to_string(numer_rezerwacji) + ".txt";
-	fs.open(*c);
-	delete c;
-	bool znaleziono = 0;
-	char* str = nullptr;
-	cout << "\n\n\n";
-	if (fs.is_open()) {
-
-		while (!fs.eof()) {
-			//WYSZUKUJE KOLEJNE SLOWA
-			fs >> slowo;
-			if ((slowo[2] - 48)+10*(slowo[1]-48) + 100* (slowo[0] - 48) == numer_rezerwacji)
-			{
-				break;
-			}
-			
-			przyjazd++;
-		}
-		przyjazd /= 5;
-		while (!fs.eof()) {
-			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
-				break;
-			}
-			fs >> slowo;
-			wyjazd++;
-		}
-	}
-	else cout << "Cos poszlo ni tak :<";
-
-	fs.close();
-	dane(wyjazd - przyjazd - 1, cenazadzien);
+void dane(int przyjazd, int wyjazd, int cena) {
+	std::cout << "Dzien przyjazdu: " << przyjazd << std::endl;
+	std::cout << "Dzien odjazdu: " << wyjazd << std::endl;
+	std::cout << "Razem: " << wyjazd - przyjazd << std::endl;
+	std::cout << "Cena: " << (wyjazd -przyjazd)*cena << std::endl;
 }
 
 void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
@@ -203,7 +194,6 @@ void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
 	delete c;
 	bool znaleziono = 0;
 	char* str = nullptr;
-	cout << "\n\n\n";
 	if (fs.is_open()) {
 
 		while (!fs.eof()) {
@@ -215,9 +205,7 @@ void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
 			}
 			przyjazd++;
 		}
-		wyjazd = przyjazd;
-		cout << " PRZYJAZD: " << przyjazd;
-		cout << "\n\n DZIEN PRZYJAZDU: MIESIAC - " << (przyjazd/30) << ", DZIEN - "<< przyjazd*(29/30) <<  "\n\n";
+		wyjazd = przyjazd -1;
 			while (!fs.eof()) {
 			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
 				break;
@@ -225,12 +213,11 @@ void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
 			fs >> slowo;
 			wyjazd++;
 		}
-			cout << "\n\n DZIEN DZIEN ODJAZDU: " << konwersja(wyjazd, wyjazd/12)<< "\n\n";
+			dane(przyjazd, wyjazd, cenazadzien);
 	}
-	else cout << "Cos poszlo ni tak :<";
+	else std::cout << "Niepoprawny numer rezerwacji.\n";
 
 	fs.close();
-	dane(wyjazd - przyjazd, cenazadzien);
 }
 
 void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
@@ -240,12 +227,11 @@ void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 	string slowo;
 	std::ifstream fs; // DO OCZTYTU
 	string* c = new string;
-	*c = to_string(numer_rezerwacji) + ".txt";
+	*c = to_string(this->nr_pokoju) + ".txt";
 	fs.open(*c);
 	delete c;
 	bool znaleziono = 0;
 	char* str = nullptr;
-	cout << "\n\n\n";
 	if (fs.is_open()) {
 
 		while (!fs.eof()) {
@@ -258,7 +244,7 @@ void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 
 			przyjazd++;
 		}
-		przyjazd /= 5;
+		wyjazd = przyjazd - 1;
 		while (!fs.eof()) {
 			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
 				break;
@@ -266,11 +252,11 @@ void Pokoj3::wyszukajgoscia(int numer_rezerwacji) {
 			fs >> slowo;
 			wyjazd++;
 		}
+		dane(przyjazd, wyjazd, cenazadzien);
 	}
-	else cout << "Cos poszlo ni tak :<";
-
+	else std::cout << "Niepoprawny numer rezerwacji.\n";
 	fs.close();
-	dane(wyjazd - przyjazd, cenazadzien);
+	
 }
 void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 {
@@ -280,12 +266,11 @@ void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 	string slowo;
 	std::ifstream fs; // DO OCZTYTU
 	string* c = new string;
-	*c = to_string(numer_rezerwacji) + ".txt";
+	*c = to_string(this->nr_pokoju) + ".txt";
 	fs.open(*c);
 	delete c;
 	bool znaleziono = 0;
 	char* str = nullptr;
-	cout << "\n\n\n";
 	if (fs.is_open()) {
 
 		while (!fs.eof()) {
@@ -298,7 +283,7 @@ void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 
 			przyjazd++;
 		}
-		przyjazd /= 5;
+		wyjazd = przyjazd - 1;
 		while (!fs.eof()) {
 			if ((slowo[2] - 48) + 10 * (slowo[1] - 48) + 100 * (slowo[0] - 48) != numer_rezerwacji) {
 				break;
@@ -306,33 +291,33 @@ void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 			fs >> slowo;
 			wyjazd++;
 		}
+		dane(przyjazd, wyjazd, cenazadzien);
 	}
-	else cout << "Cos poszlo ni tak :<";
+	else std::cout << "Niepoprawny numer rezerwacji.\n";
 
 	fs.close();
-	dane(wyjazd - przyjazd - 1, cenazadzien);
 }
 void tworzenieRezerwacji()
 {
 	int mp{}, dp{}, mw{}, dw{}, ig{};
 	while (true) {
 		
-		cout << "Podaj miesiac przyjazdu: ";
-		cin >> mp;
-		cout << "Podaj dzien przyjazdu: ";
-		cin >> dp;
+		std::cout << "Podaj miesiac przyjazdu: ";
+		std::cin >> mp;
+		std::cout << "Podaj dzien przyjazdu: ";
+		std::cin >> dp;
 		try
 		{
-			cout << "Podaj miesiac wyjazdu: ";
-			cin >> mw;
-			cout << "Podaj miesiac wyjazdu: ";
-			cin >> dw;
+			std::cout << "Podaj miesiac wyjazdu: ";
+			std::cin >> mw;
+			std::cout << "Podaj miesiac wyjazdu: ";
+			std::cin >> dw;
 
 			sprawdzaniePoprawnosciDaty(dp, dw, mp, mw);
 		}
 		catch (exception& e)
 		{
-			cout << e.what() << endl;
+			std::cout << e.what() << endl;
 			Sleep(2000);
 			system("cls");
 			continue;
@@ -340,18 +325,18 @@ void tworzenieRezerwacji()
 		break;
 	}
 //To jest do poprawy
-	cout << "Podaj ilosc gosci: ";
-	cin >> ig;
+	std::cout << "Podaj ilosc gosci: ";
+	std::cin >> ig;
 	
 	int dataPrzyjazdu = konwersja(dp, mp);
 	int dataWyjazdu = konwersja(dw, mw);
 	int dlugoscPobytu = dataWyjazdu - dataPrzyjazdu;
 	int pokoj=sprawdznieDostepnosci(dataPrzyjazdu, dataWyjazdu, ig);
 	if (pokoj == 10)
-		cout << "Brak dostepnych pokoi :("<<endl;
+		std::cout << "Brak dostepnych pokoi :("<<endl;
 	else
 	{
-		cout << "Pokoj nr " << pokoj << " jest wolny" << endl;
+		std::cout << "Pokoj nr " << pokoj << " jest wolny" << endl;
 
 		if (pokoj <= 3)
 		{
@@ -369,13 +354,13 @@ void tworzenieRezerwacji()
 			p.zapis(ig, pokoj);
 		}
 		else 
-			cout << "Blad!" << endl;
+			std::cout << "Blad!" << endl;
 		int ID = przechwytywanieID();
 		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
 		delete r;
-		cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
-		cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
-		cout << "Twój numer rezerwacji: " << ID << endl;
+		std::cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
+		std::cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
+		std::cout << "Twój numer rezerwacji: " << ID << endl;
 
 	}
 
@@ -492,15 +477,15 @@ int konwersja_na_dzien(int dzien_roku) {
 	if (dzien_roku <= 31)
 		return dzien_roku;
 	else if (dzien_roku <= 59)
-		return dzien_roku -31;
+		return dzien_roku - 31;
 	else if (dzien_roku <= 90)
 		return dzien_roku - 59;
 	else if (dzien_roku <= 120)
 		return dzien_roku - 90;
 	else if (dzien_roku <= 151)
-		return dzien_roku -120;
+		return dzien_roku - 120;
 	else if (dzien_roku <= 181)
-		return dzien_roku -151;
+		return dzien_roku - 151;
 	else if (dzien_roku <= 212)
 		return dzien_roku - 181;
 	else if (dzien_roku <= 243)
@@ -508,82 +493,81 @@ int konwersja_na_dzien(int dzien_roku) {
 	else if (dzien_roku <= 273)
 		return dzien_roku - 243;
 	else if (dzien_roku <= 304)
-		return dzien_roku -273;
+		return dzien_roku - 273;
 	else if (dzien_roku <= 334)
 		return dzien_roku - 304;
 	else if (dzien_roku <= 365)
 		return dzien_roku - 334;
+}
+		int konwersja(int dzien, int miesiac)
+		 {
+		int x{};
+		switch (miesiac)
 
- int konwersja(int dzien, int miesiac)
- {
-	 int x{};
-
-	 switch (miesiac)
-
-	 {
-	 case 1:
-	 {
-		 x = 0;
-		 break;
-	 }
-	 case 2:
-	 {
-		 x = 31;
-		 break;
-	 }
-	 case 3:
-	 {
-		 x = 59;
-		 break;
-	 }
-	 case 4:
-	 {
-		 x = 90;
-		 break;
-	 }
-	 case 5:
-	 {
-		 x = 120;
-		 break;
-	 }
-	 case 6:
-	 {
-		 x = 151;
-		 break;
-	 }
-	 case 7:
-	 {
-		 x = 181;
-		 break;
-	 }
-	 case 8:
-	 {
-		 x = 212;
-		 break;
-	 }
-	 case 9:
-	 {
-		 x = 243;
-		 break;
-	 }
-	 case 10:
-	 {
-		 x = 273;
-		 break;
-	 }
-	 case 11:
-	 {
-		 x = 304;
-		 break;
-	 }
-	 case 12:
-	 {
-		 x = 334;
-		 break;
-	 }
-	 }
-	 return x + dzien;
- }
+		{
+		case 1:
+		{
+			x = 0;
+			break;
+		}
+		case 2:
+		{
+			x = 31;
+			break;
+		}
+		case 3:
+		{
+			x = 59;
+			break;
+		}
+		case 4:
+		{
+			x = 90;
+			break;
+		}
+		case 5:
+		{
+			x = 120;
+			break;
+		}
+		case 6:
+		{
+			x = 151;
+			break;
+		}
+		case 7:
+		{
+			x = 181;
+			break;
+		}
+		case 8:
+		{
+			x = 212;
+			break;
+		}
+		case 9:
+		{
+			x = 243;
+			break;
+		}
+		case 10:
+		{
+			x = 273;
+			break;
+		}
+		case 11:
+		{
+			x = 304;
+			break;
+		}
+		case 12:
+		{
+			x = 334;
+			break;
+		}
+		return x + dzien;
+		}
+	}
  int dlugosc(int dp, int mp, int dw, int mw)
  {
 	 int przyjazd = konwersja(dp, mp);
@@ -596,25 +580,25 @@ int konwersja_na_dzien(int dzien_roku) {
 	 Gosc g1;
 	 Gosc g2;
 	 string imie, nazwisko;
-	 cout << "Podaj imie pierwszego goscia: ";
-	 cin >> imie;
-	 cout << "Podaj nazwisko pierwszego goscia: ";
-	 cin >> nazwisko;
+	 std::cout << "Podaj imie pierwszego goscia: ";
+	 std::cin >> imie;
+	 std::cout << "Podaj nazwisko pierwszego goscia: ";
+	 std::cin >> nazwisko;
 	 g1.imie = imie;
 	 g1.nazwisko = nazwisko;
 	 if (ig > 1)
 	 {
-		 cout << "Podaj imie drugiego goscia: ";
-		 cin >> imie;
-		 cout << "Podaj nazwisko drugiego goscia: ";
-		 cin >> nazwisko;
+		 std::cout << "Podaj imie drugiego goscia: ";
+		 std::cin >> imie;
+		 std::cout << "Podaj nazwisko drugiego goscia: ";
+		 std::cin >> nazwisko;
 		 g2.imie = imie;
 		 g2.nazwisko = nazwisko;
 	 }
 	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
 	 if (rezerwacje.good())
 	 {
-		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << endl;
+		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << std::endl;
 	 }
 	 else 
 		 cout << "Blad!" << endl;
@@ -626,27 +610,27 @@ int konwersja_na_dzien(int dzien_roku) {
 	 Gosc g2;
 	 Gosc g3;
 	 string imie, nazwisko;
-	 cout << "Podaj imie pierwszego goscia: ";
-	 cin >> imie;
-	 cout << "Podaj nazwisko pierwszego goscia: ";
-	 cin >> nazwisko;
+	 std::cout << "Podaj imie pierwszego goscia: ";
+	 std::cin >> imie;
+	 std::cout << "Podaj nazwisko pierwszego goscia: ";
+	 std::cin >> nazwisko;
 	 g1.imie = imie;
 	 g1.nazwisko = nazwisko;
 	 if (ig >= 2)
 	 {
-		 cout << "Podaj imie drugiego goscia: ";
-		 cin >> imie;
-		 cout << "Podaj nazwisko drugiego goscia: ";
-		 cin >> nazwisko;
+		 std::cout << "Podaj imie drugiego goscia: ";
+		 std::cin >> imie;
+		 std::cout << "Podaj nazwisko drugiego goscia: ";
+		 std::cin >> nazwisko;
 		 g2.imie = imie;
 		 g2.nazwisko = nazwisko;
 	 }
 	 if (ig == 3)
 	 {
-		 cout << "Podaj imie trzeciego goscia: ";
-		 cin >> imie;
-		 cout << "Podaj nazwisko trzeciego goscia: ";
-		 cin >> nazwisko;
+		std::cout << "Podaj imie trzeciego goscia: ";
+		std::cin >> imie;
+		 std::cout << "Podaj nazwisko trzeciego goscia: ";
+		 std::cin >> nazwisko;
 		 g3.imie = imie;
 		 g3.nazwisko = nazwisko;
 	 }
