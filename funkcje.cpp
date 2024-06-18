@@ -31,7 +31,7 @@ bool sprawdzaniePokoju(int p, int w, int nrPokoju)
 }
 int sprawdzaniePoprawnosciDaty(int dp, int dw, int mp, int mw)
 {
-	if ((mw - mp < 0) || (mw == mp && dw - dp < 0))
+	if ((mw - mp < 0) || (mw == mp && dw - dp < 0)|| mp > 12 || mw > 12 || ((mp == 2 || mw == 2) && (dp > 28 || dw > 28))|| ((mp < 8 || mw < 8) && ((mp % 2 != 0 || mw % 2 != 0) && (dp > 31 || dw > 31) || (mp % 2 == 0 || mw % 2 == 0) && (dp > 30 || dw > 30)))|| ((mp >= 8 || mw >= 8) && ((mp % 2 != 0 || mw % 2 != 0) && (dp > 30 || dw > 30) || (mp % 2 == 0 || mw % 2 == 0) && (dp > 31 || dw > 31))))
 	{
 		throw runtime_error("Niepoprawne dane");
 	}
@@ -697,12 +697,4 @@ int konwersja_na_dzien(int dzien_roku) {
 		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << " " << g3.imie << " " << g3.nazwisko << " " << g4.imie << " " << g4.nazwisko << endl;
 	 }
 	 else cout << "Blad!" << endl;
- }
- int sprawdzaniePoprawnosciDaty(int dp, int dw, int mp, int mw)
- {
-	 if ((mw - mp < 0) || (mw == mp && dw - dp < 0))
-	 {
-		 throw runtime_error("Niepoprawne dane\nWprowadz dane jeszce raz");
-	 }
-	 return 1;
  }
