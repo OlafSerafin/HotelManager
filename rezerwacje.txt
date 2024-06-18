@@ -15,11 +15,3 @@
 1 Emmanuel Macron 0 0
 8 Jaroslav Ondrasek Zdenek Plasil Vojtech Stursa Vaclav Michalik
 2 Henryk Trynkiewicz 0 0
-1 Olaf Serafin 0 0
-1 Olaf Serafin 0 0
-1 Jakub Fraczek 0 0
-1 Olaf Serafin Jakub Fraczek
-5 Jaroslaw Kaczynski Bronislaw Komorowski Jakub Fraczek
-1 Twoj Stary 0 0
-2 Twoj Stary 0 0
-2 Twoja Stara 0 0

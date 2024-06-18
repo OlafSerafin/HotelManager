@@ -100,86 +100,54 @@ int przechwytywanieID()
 
 void wyswietlanieRezerwacji() {
 	string linia;
-	int id;
-	int pokoj;
-	std::cout << "Podaj numer id: ";
-	std::cin >> id;
+	int* id = new int;
+	std::cin.clear();
+	int pokoj = 0;
+	while (std::cout << "Podaj numer rezerwacji: " && !(std::cin >> *id)) //SPRAWDZA CZY POPRAWNIE WPISANO NUMER
+	{
+		system("cls");
+		std::cout << "Niepoprawny zapis numeru rezerwacji\n";
+		std::cin.clear();
+		std::cin.ignore();
+	}
+	system("cls");
 	ifstream plik;
 	plik.open("rezerwacje.txt");
-	for (int i = 1;i <= id;i++) {
+
+	for (int i = 1;i <= *id;i++) {
 		getline(plik,linia);
 
 	}
 	plik.close();
-	
-	pokoj = static_cast<int>(linia[0]) - 48;
-	std::cout << "Numer pokoju " << pokoj << endl;
 
-	if(pokoj <=3){
-			Pokoj2 * pokoik = new Pokoj2(pokoj);
-			pokoik->wyszukajgoscia(id);
+	if (linia[0] > 0) {
+		pokoj = static_cast<int>(linia[0]) - 48;
+		std::cout << "Numer pokoju " << pokoj << endl;
+
+		if (pokoj <= 3) {
+			Pokoj2* pokoik = new Pokoj2(pokoj);
+			pokoik->wyszukajgoscia(*id);
 			delete pokoik;
-			std::cout << "Lista gosci:\n";
-			ifstream plik2;
-			plik2.open("rezerwacje.txt");
-			for (int i = 1;i < id;i++) {
-				getline(plik2, linia);
-			}
-			plik2 >> linia;
-			for (int i = 0;i < 2;i++) {
-				plik2 >> linia;
-				if (linia[0] != '0') {
-					std::cout << linia << " ";
-					plik2 >> linia;
-					std::cout << linia << endl;
-				}
-			}
-			plik2.close();
-	}
+			listagosci(2, *id, linia);
+		}
 
-	else if (pokoj <= 6) {
-		Pokoj3 *pokoik = new Pokoj3(pokoj);
-		pokoik->wyszukajgoscia(id);
-		delete pokoik;
-		std::cout << "Lista gosci:\n";
-		ifstream plik2;
-		plik2.open("rezerwacje.txt");
-		for (int i = 1;i < id;i++) {
-			getline(plik2, linia);
+		else if (pokoj <= 6) {
+			Pokoj3* pokoik = new Pokoj3(pokoj);
+			pokoik->wyszukajgoscia(*id);
+			delete pokoik;
+			listagosci(3, *id, linia);
 		}
-		plik2 >> linia;
-		for (int i = 0;i < 3;i++) {
-			plik2 >> linia;
-			if (linia[0] != '0') {
-				std::cout << linia << " ";
-				plik2 >> linia;
-				std::cout << linia << endl;
-			}
+		else if (pokoj <= 9)
+		{
+			Pokoj4* pokoik = new Pokoj4(pokoj);
+			pokoik->wyszukajgoscia(*id);
+			delete pokoik;
+			listagosci(4, *id, linia);
 		}
-		plik2.close();
 	}
-	else if (pokoj <= 9)
-	{
-		Pokoj4* pokoik = new Pokoj4(pokoj);
-		pokoik->wyszukajgoscia(id);
-		delete pokoik;
-		std::cout << "Lista gosci:\n";
-		ifstream plik2;
-		plik2.open("rezerwacje.txt");
-		for (int i = 1;i < id;i++) {
-			getline(plik2, linia);
-		}
-		plik2 >> linia;
-		for (int i = 0;i < 4;i++) {
-			plik2 >> linia;
-			if (linia[0] != '0') {
-				std::cout << linia << " ";
-				plik2 >> linia;
-				std::cout << linia << endl;
-			}
-		}
-		plik2.close();
-	}
+	else
+		cout << "Nie ma takiego numeru rezerwacji. ";
+	delete id;
 }
 
 void dane(int przyjazd, int wyjazd, int cena) {
@@ -187,6 +155,26 @@ void dane(int przyjazd, int wyjazd, int cena) {
 	std::cout << "Dzien odjazdu: " << wyjazd << std::endl;
 	std::cout << "Razem: " << wyjazd - przyjazd << std::endl;
 	std::cout << "Cena: " << (wyjazd -przyjazd)*cena << std::endl;
+}
+
+void listagosci(int rozmiar_pokoju, int id, string linia) {
+
+	std::cout << "Lista gosci:\n";
+	ifstream plik2;
+	plik2.open("rezerwacje.txt");
+	for (int i = 1;i < id;i++) {
+		std::getline(plik2, linia);
+	}
+	plik2 >> linia;
+	for (int i = 0;i < rozmiar_pokoju;i++) {
+		plik2 >> linia;
+		if (linia[0] != '0') {
+			std::cout << linia << " ";
+			plik2 >> linia;
+			std::cout << linia << endl;
+		}
+	}
+	plik2.close();
 }
 
 void Pokoj2::wyszukajgoscia(int numer_rezerwacji) {
