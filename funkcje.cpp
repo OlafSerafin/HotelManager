@@ -23,7 +23,7 @@ bool sprawdzaniePokoju(int p, int w, int nrPokoju)
 		pokoj.close();
 
 	}
-	else std::cout << "Blad!" << endl;
+	else cout << "Blad!" << endl;
 	if (licznik == 0)
 		return 1;
 	else
@@ -82,7 +82,7 @@ int przechwytywanieID()
 		plik.close();
 	}
 	else
-		std::cout << "Brak dostepu do pliku!" << endl;
+		cout << "Brak dostepu do pliku!" << endl;
 	int ID = stoi(id);
 
 	ID++;
@@ -93,7 +93,7 @@ int przechwytywanieID()
 		plik << ID;
 	}
 	else
-		std::cout << "Brak dostepu do pliku!" << endl;
+		cout << "Brak dostepu do pliku!" << endl;
 	
 	return ID;
 }
@@ -310,16 +310,16 @@ void tworzenieRezerwacji()
 	int mp{}, dp{}, mw{}, dw{}, ig{};
 	while (true) {
 		
-		std::cout << "Podaj miesiac przyjazdu: ";
-		std::cin >> mp;
-		std::cout << "Podaj dzien przyjazdu: ";
-		std::cin >> dp;
+		cout << "Podaj miesiac przyjazdu: ";
+		cin >> mp;
+		cout << "Podaj dzien przyjazdu: ";
+		cin >> dp;
 		try
 		{
-			std::cout << "Podaj miesiac wyjazdu: ";
-			std::cin >> mw;
-			std::cout << "Podaj miesiac wyjazdu: ";
-			std::cin >> dw;
+			cout << "Podaj miesiac wyjazdu: ";
+			cin >> mw;
+			cout << "Podaj miesiac wyjazdu: ";
+			cin >> dw;
 
 			sprawdzaniePoprawnosciDaty(dp, dw, mp, mw);
 		}
@@ -333,18 +333,19 @@ void tworzenieRezerwacji()
 		break;
 	}
 //To jest do poprawy
-	std::cout << "Podaj ilosc gosci: ";
-	std::cin >> ig;
+	cout << "Podaj ilosc gosci: ";
+	cin >> ig;
+
 	
 	int dataPrzyjazdu = konwersja(dp, mp);
 	int dataWyjazdu = konwersja(dw, mw);
 	int dlugoscPobytu = dataWyjazdu - dataPrzyjazdu;
 	int pokoj=sprawdznieDostepnosci(dataPrzyjazdu, dataWyjazdu, ig);
 	if (pokoj == 10)
-		std::cout << "Brak dostepnych pokoi :("<<endl;
+		cout << "Brak dostepnych pokoi :("<<endl;
 	else
 	{
-		std::cout << "Pokoj nr " << pokoj << " jest wolny" << endl;
+		cout << "Pokoj nr " << pokoj << " jest wolny" << endl;
 
 		if (pokoj <= 3)
 		{
@@ -362,13 +363,13 @@ void tworzenieRezerwacji()
 			p.zapis(ig, pokoj);
 		}
 		else 
-			std::cout << "Blad!" << endl;
+			cout << "Blad!" << endl;
 		int ID = przechwytywanieID();
 		Rezerwacja* r = new Rezerwacja(ID, pokoj, ig, dataPrzyjazdu, dataWyjazdu);
 		delete r;
-		std::cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
-		std::cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
-		std::cout << "Twój numer rezerwacji: " << ID << endl;
+		cout << "Rezerwacja zostala dokonana pomyslnie!" << endl;
+		cout << "Aby zobaczyc szczegoly swojej rezerwacji wyszukaj jej przy pomocy twojego numeru rezerwacji!" << endl;
+		cout << "Twoj numer rezerwacji: " << ID << endl;
 
 	}
 
@@ -507,8 +508,9 @@ int konwersja_na_dzien(int dzien_roku) {
 	else if (dzien_roku <= 365)
 		return dzien_roku - 334;
 }
-		int konwersja(int dzien, int miesiac)
-		 {
+		
+int konwersja(int dzien, int miesiac)
+	{
 		int x{};
 		switch (miesiac)
 
@@ -573,8 +575,14 @@ int konwersja_na_dzien(int dzien_roku) {
 			x = 334;
 			break;
 		}
-		return x + dzien;
+		default:
+		{
+			cout << "Bledne dane!!";
+			break;
 		}
+		
+		}
+		return x + dzien;
 	}
  int dlugosc(int dp, int mp, int dw, int mw)
  {
@@ -588,25 +596,25 @@ int konwersja_na_dzien(int dzien_roku) {
 	 Gosc g1;
 	 Gosc g2;
 	 string imie, nazwisko;
-	 std::cout << "Podaj imie pierwszego goscia: ";
-	 std::cin >> imie;
-	 std::cout << "Podaj nazwisko pierwszego goscia: ";
-	 std::cin >> nazwisko;
+	 cout << "Podaj imie pierwszego goscia: ";
+	 cin >> imie;
+	 cout << "Podaj nazwisko pierwszego goscia: ";
+	 cin >> nazwisko;
 	 g1.imie = imie;
 	 g1.nazwisko = nazwisko;
 	 if (ig > 1)
 	 {
-		 std::cout << "Podaj imie drugiego goscia: ";
-		 std::cin >> imie;
-		 std::cout << "Podaj nazwisko drugiego goscia: ";
-		 std::cin >> nazwisko;
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
 		 g2.imie = imie;
 		 g2.nazwisko = nazwisko;
 	 }
 	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
 	 if (rezerwacje.good())
 	 {
-		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << std::endl;
+		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << endl;
 	 }
 	 else 
 		 cout << "Blad!" << endl;
@@ -618,29 +626,29 @@ int konwersja_na_dzien(int dzien_roku) {
 	 Gosc g2;
 	 Gosc g3;
 	 string imie, nazwisko;
-	 std::cout << "Podaj imie pierwszego goscia: ";
-	 std::cin >> imie;
-	 std::cout << "Podaj nazwisko pierwszego goscia: ";
-	 std::cin >> nazwisko;
+	 cout << "Podaj imie pierwszego goscia: ";
+	 cin >> imie;
+	 cout << "Podaj nazwisko pierwszego goscia: ";
+	 cin >> nazwisko;
 	 g1.imie = imie;
 	 g1.nazwisko = nazwisko;
 	 if (ig >= 2)
 	 {
-		 std::cout << "Podaj imie drugiego goscia: ";
-		 std::cin >> imie;
-		 std::cout << "Podaj nazwisko drugiego goscia: ";
-		 std::cin >> nazwisko;
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
 		 g2.imie = imie;
 		 g2.nazwisko = nazwisko;
 	 }
 	 if (ig == 3)
 	 {
-		std::cout << "Podaj imie trzeciego goscia: ";
-		std::cin >> imie;
-		 std::cout << "Podaj nazwisko trzeciego goscia: ";
-		 std::cin >> nazwisko;
-		 g3.imie = imie;
-		 g3.nazwisko = nazwisko;
+		cout << "Podaj imie trzeciego goscia: ";
+		cin >> imie;
+		cout << "Podaj nazwisko trzeciego goscia: ";
+		cin >> nazwisko;
+		g3.imie = imie;
+		g3.nazwisko = nazwisko;
 	 }
 	 ofstream rezerwacje("rezerwacje.txt", ios_base::app);
 	 if (rezerwacje.good())
