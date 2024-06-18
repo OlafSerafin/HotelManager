@@ -28,6 +28,14 @@ bool sprawdzaniePokoju(int p, int w, int nrPokoju)
 	else
 		return 0;
 }
+int sprawdzaniePoprawnosciDaty(int dp, int dw, int mp, int mw)
+{
+	if ((mw - mp < 0) || (mw == mp && dw - dp < 0))
+	{
+		throw runtime_error("Niepoprawne dane");
+	}
+	return 1;
+}
 
 int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob)
 {
@@ -599,12 +607,4 @@ Pokoj4::Pokoj4(int nr_pokoju)
 		 rezerwacje << nrp << " " << g1.imie << " " << g1.nazwisko << " " << g2.imie << " " << g2.nazwisko << " " << g3.imie << " " << g3.nazwisko << " " << g4.imie << " " << g4.nazwisko << endl;
 	 }
 	 else cout << "Blad!" << endl;
- }
- int sprawdzaniePoprawnosciDaty(int dp, int dw, int mp, int mw)
- {
-	 if ((mw - mp < 0) || (mw == mp && dw - dp < 0))
-	 {
-		 throw runtime_error("Niepoprawne dane");
-	 }
-	 return 1;
  }
