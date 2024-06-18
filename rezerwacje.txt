@@ -19,3 +19,4 @@
 1 Olaf Serafin 0 0
 1 Jakub Fraczek 0 0
 1 Olaf Serafin Jakub Fraczek
+5 Jaroslaw Kaczynski Bronislaw Komorowski Jakub Fraczek
