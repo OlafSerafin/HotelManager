@@ -26,6 +26,9 @@
     <ClInclude Include="klasy.h">
       <Filter>Pliki nagłówkowe</Filter>
     </ClInclude>
+    <ClInclude Include="dane.h">
+      <Filter>Pliki nagłówkowe</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="1.txt">
@@ -59,6 +62,9 @@
       <Filter>Pliki zasobów</Filter>
     </Text>
     <Text Include="7.txt">
+      <Filter>Pliki zasobów</Filter>
+    </Text>
+    <Text Include="ceny.txt">
       <Filter>Pliki zasobów</Filter>
     </Text>
   </ItemGroup>

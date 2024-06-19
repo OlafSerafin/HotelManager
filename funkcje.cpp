@@ -2,6 +2,26 @@
 using namespace std;
 int ID = 1;
 
+bool sprawdzhaslo(string haslo) {
+	std::string proba;
+	int proby = 10;
+	cout << "Podaj haslo: ";
+	cin >> proba;
+	while (proba != haslo) {
+		if (proby < 1) {
+			cout << "Przekroczono ilosc prob\n";
+			return 0;
+		}
+		system("cls");
+		cout << "ZLE HASLO" << endl;
+		cout << "Podaj haslo: ";
+		cin.clear();
+		cin.ignore();
+		cin >> proba;
+		proby--;
+	}
+	return 1;
+}
 bool sprawdzaniePokoju(int p, int w, int nrPokoju)
 {
 	string plik = to_string(nrPokoju) + ".txt";
@@ -98,6 +118,28 @@ int przechwytywanieID()
 	return ID;
 }
 
+int sprawdzcene(int pokoj) 
+{
+	int cena = 0;
+	string slowo;
+	ifstream plik;
+	std::ifstream fs; // DO OCZTYTU
+	plik.open("ceny.txt");
+	if (plik.good()) {
+		for (int i = 1; i <= pokoj; i++) {
+			plik >> slowo;
+			cout << slowo[1] << endl;
+		}
+	}
+	else
+		cout << "cos pyklo nie tak :<";
+
+		cena = (slowo[0] - 48) * 1000 + (slowo[1] - 48) * 100 + (slowo[2] - 48) * 10 + (slowo[3] - 48);
+
+	plik.close();
+	return cena;
+}
+
 void wyswietlanieRezerwacji() {
 	string linia;
 	int* id = new int;
@@ -122,24 +164,24 @@ void wyswietlanieRezerwacji() {
 
 	if (linia[0] > 0) {
 		pokoj = static_cast<int>(linia[0]) - 48;
+		int cena = sprawdzcene(pokoj);
 		std::cout << "Numer pokoju " << pokoj << endl;
-
 		if (pokoj <= 3) {
-			Pokoj2* pokoik = new Pokoj2(pokoj);
+			Pokoj2* pokoik = new Pokoj2(pokoj,cena);
 			pokoik->wyszukajgoscia(*id);
 			delete pokoik;
 			listagosci(2, *id, linia);
 		}
 
 		else if (pokoj <= 6) {
-			Pokoj3* pokoik = new Pokoj3(pokoj);
+			Pokoj3* pokoik = new Pokoj3(pokoj,cena);
 			pokoik->wyszukajgoscia(*id);
 			delete pokoik;
 			listagosci(3, *id, linia);
 		}
 		else if (pokoj <= 9)
 		{
-			Pokoj4* pokoik = new Pokoj4(pokoj);
+			Pokoj4* pokoik = new Pokoj4(pokoj,cena);
 			pokoik->wyszukajgoscia(*id);
 			delete pokoik;
 			listagosci(4, *id, linia);
@@ -149,6 +191,7 @@ void wyswietlanieRezerwacji() {
 		cout << "Nie ma takiego numeru rezerwacji. ";
 	delete id;
 }
+
 
 void dane(int przyjazd, int wyjazd, int cena) {
 	std::cout << "Dzien przyjazdu: " << konwersja_na_dzien(przyjazd)<<"."<<konwersja_na_miesiac(przyjazd) << std::endl;
@@ -453,20 +496,20 @@ Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 }
 Gosc::Gosc(string i="0", string n="0") :imie(i), nazwisko(n) {}
 
-Pokoj2::Pokoj2(int nr_pokoju)
+Pokoj2::Pokoj2(int nr_pokoju, int cena)
 { 
 	this->nr_pokoju = nr_pokoju;
-	this->cena = 250;
+	this->cena = cena;
 }
-Pokoj3::Pokoj3(int nr_pokoju) 
+Pokoj3::Pokoj3(int nr_pokoju, int cena) 
 {
 	this->nr_pokoju = nr_pokoju;
-	this ->cena =375;
+	this ->cena =cena;
 }
-Pokoj4::Pokoj4(int nr_pokoju)
+Pokoj4::Pokoj4(int nr_pokoju, int cena)
 {
 	this->nr_pokoju = nr_pokoju;
-		this->cena = 500;
+		this->cena = cena;
 }
 
 int konwersja_na_miesiac(int dzien_roku) {

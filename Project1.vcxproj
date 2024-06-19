@@ -131,6 +131,7 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="dane.h" />
     <ClInclude Include="klasy.h" />
   </ItemGroup>
   <ItemGroup>
@@ -143,6 +144,7 @@
     <Text Include="7.txt" />
     <Text Include="8.txt" />
     <Text Include="9.txt" />
+    <Text Include="ceny.txt" />
     <Text Include="id.txt" />
     <Text Include="rezerwacje.txt" />
   </ItemGroup>

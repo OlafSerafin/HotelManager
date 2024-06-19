@@ -1,11 +1,19 @@
 #include <iostream>
+#include "dane.h"
 #include<Windows.h>
 #include "klasy.h"
 
 using namespace std;
 
 int main()
+
 {
+	if (!sprawdzhaslo(sekretnehaslo)) {
+		return 0;
+	}
+	//SPRAWDZANIE HASLA UKRYTEGO W dane.h
+
+	system("cls");
 	while (true)//MENU GLOWNE DZIALA NA ZASADZIE PETLI KTORA BEDZIE MIALA ROZNE ROZGALEZIENIA
 	{
 		cout << "Witamy Cie w naszym hotelu!!!" << endl;
