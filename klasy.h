@@ -81,7 +81,8 @@ public:
 };
 
 int konwersja(int dzien, int miesiac);//zamienia date na kolejny dzieñ roku
-
+int konwersja_na_dzien(int dzien_roku);//zamienia dzien roku na dzien miesiaca
+int konwersja_na_miesiac(int dzien_roku);//na podstawie podanego dnia roku wyswietla miesiac roku
 int dlugosc(int dp, int mp, int dw, int mw);//liczy iloœæ noclegów (dp-dzieñ przyjazdu, mp-miesi¹c przyjazdu, dw-dzieñ wyjazdu, mw-miesi¹c wyjazdu)
 
 int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob);//na podstawie dostêpnych danych sprawdza dostêpnoœæ pokoi(zwraca numer wolnego pokoju - jeœli 0 to nie ma wolnego pokoju)

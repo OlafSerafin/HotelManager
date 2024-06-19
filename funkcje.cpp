@@ -151,9 +151,9 @@ void wyswietlanieRezerwacji() {
 }
 
 void dane(int przyjazd, int wyjazd, int cena) {
-	std::cout << "Dzien przyjazdu: " << przyjazd << std::endl;
-	std::cout << "Dzien odjazdu: " << wyjazd << std::endl;
-	std::cout << "Razem: " << wyjazd - przyjazd << std::endl;
+	std::cout << "Dzien przyjazdu: " << konwersja_na_dzien(przyjazd)<<"."<<konwersja_na_miesiac(przyjazd) << std::endl;
+	std::cout << "Dzien odjazdu: " << konwersja_na_dzien(wyjazd) << "." << konwersja_na_miesiac(wyjazd) << std::endl;
+	std::cout << "Ilosc dni (razem): " << wyjazd - przyjazd << std::endl;
 	std::cout << "Cena: " << (wyjazd -przyjazd)*cena << std::endl;
 }
 
@@ -440,7 +440,6 @@ Pokoj4::Pokoj4(int nr_pokoju)
 
 int konwersja_na_miesiac(int dzien_roku) {
 
-	//SMIERC
 	if (dzien_roku<=31)
 		return 1;
 	else if (dzien_roku <= 59)
