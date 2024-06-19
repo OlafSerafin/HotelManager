@@ -34,9 +34,6 @@
     <Text Include="1.txt">
       <Filter>Pliki zasobów</Filter>
     </Text>
-    <Text Include="id.txt">
-      <Filter>Pliki zasobów</Filter>
-    </Text>
     <Text Include="rezerwacje.txt">
       <Filter>Pliki zasobów</Filter>
     </Text>
