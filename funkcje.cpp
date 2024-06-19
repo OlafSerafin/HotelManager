@@ -295,34 +295,65 @@ void Pokoj4::wyszukajgoscia(int numer_rezerwacji)
 }
 void tworzenieRezerwacji()
 {
-	int mp{}, dp{}, mw{}, dw{}, ig{};
-	while (true) {
-		
-		cout << "Podaj miesiac przyjazdu: ";
-		cin >> mp;
-		cout << "Podaj dzien przyjazdu: ";
-		cin >> dp;
-		try
+	string dataPrzyjazd, dataWyjazd;
+	size_t dotP;
+	int dp, mp, dw, mw, ig;
+	int miesiace[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+	do
+	{
+		do
 		{
-			cout << "Podaj miesiac wyjazdu: ";
-			cin >> mw;
-			cout << "Podaj miesiac wyjazdu: ";
-			cin >> dw;
+			do
+			{
+				cout << "Podaj date przyjazdu(dd.mm): ";
+				cin >> dataPrzyjazd;
 
-			sprawdzaniePoprawnosciDaty(dp, dw, mp, mw);
-		}
-		catch (exception& e)
+				dotP = dataPrzyjazd.find(".");
+				if (dotP != 1 && dotP != 2)
+				{
+					cout << "Niewlasciwy foramat danych! Sproboj jeszcze raz." << endl;
+				}
+			} while (dotP != 1 && dotP != 2);
+			dp = stoi(dataPrzyjazd.substr(0, dotP));
+			mp = stoi(dataPrzyjazd.substr(dotP + 1));
+			if (mp < 1 || mp>12 || dp<1 || dp>miesiace[mp - 1])
+				cout << "Wprowadzona data nie istnieje! Sproboj jeszcze raz." << endl;
+		} while (mp < 1 || mp>12 || dp<1 || dp>miesiace[mp - 1]);
+
+		do
 		{
-			std::cout << e.what() << endl;
-			Sleep(2000);
-			system("cls");
-			continue;
+			do
+			{
+				cout << "Podaj date wyjazdu(dd.mm): ";
+				cin >> dataWyjazd;
+
+				dotP = dataWyjazd.find(".");
+				if (dotP != 1 && dotP != 2)
+				{
+					cout << "Niewlasciwy foramat danych! Sproboj jeszcze raz." << endl;
+				}
+			} while (dotP != 1 && dotP != 2);
+			dw = stoi(dataWyjazd.substr(0, dotP));
+			mw = stoi(dataWyjazd.substr(dotP + 1));
+			if (mw < 1 || mw>12 || dw<1 || dw>miesiace[mw - 1])
+				cout << "Wprowadzona data nie istnieje! Sproboj jeszcze raz." << endl;
+		} while (mw < 1 || mw>12 || dw<1 || dw>miesiace[mw - 1]);
+
+		if (konwersja(dp, mp) >= konwersja(dw, mw))
+			cout << "Data wyjazdu nie moze byc przed data przyjazdu! Sproboj jeszcze raz." << endl;
+	} while (konwersja(dp, mp) >= konwersja(dw, mw));
+
+	do
+	{
+		cout << "Podaj ilosc gosci: ";
+		cin >> ig;
+		if (ig < 1 || ig>4)
+		{
+			cout << "Brak pokoi na podana ilosc gosci." << endl;
+			cout << "Dostepne opcje to pokoj 2-osobowy, 3-osobowy i 4-osobowy." << endl;
+			cout << "Sproboj jeszcze raz." << endl;
 		}
-		break;
-	}
-//To jest do poprawy
-	cout << "Podaj ilosc gosci: ";
-	cin >> ig;
+	} while (ig < 1 || ig>4);
 
 	
 	int dataPrzyjazdu = konwersja(dp, mp);
