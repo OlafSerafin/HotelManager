@@ -90,6 +90,8 @@ int konwersja_na_miesiac(int dzien_roku);//na podstawie podanego dnia roku wyswi
 int dlugosc(int dp, int mp, int dw, int mw);//liczy iloœæ noclegów (dp-dzieñ przyjazdu, mp-miesi¹c przyjazdu, dw-dzieñ wyjazdu, mw-miesi¹c wyjazdu)
 bool sprawdzhaslo(string haslo);
 int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob); // na podstawie dostêpnych danych sprawdza dostêpnoœæ pokoi(zwraca numer wolnego pokoju - jeœli 0 to nie ma wolnego pokoju)
+void zmianaRezerwacji();//pozwala na zmiane danych gosci
+int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob);//na podstawie dostêpnych danych sprawdza dostêpnoœæ pokoi(zwraca numer wolnego pokoju - jeœli 0 to nie ma wolnego pokoju)
 void wyswietlanieRezerwacji();
 void tworzenieRezerwacji();//pobiera od u¿ytdownika dane na temat pobytu
 int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ
