@@ -722,3 +722,121 @@ int konwersja(int dzien, int miesiac)
 	 }
 	 else cout << "Blad!" << endl;
  }
+ void zmianaRezerwacji()
+ {
+	 Gosc g1;
+	 Gosc g2;
+	 Gosc g3;
+	 Gosc g4;
+	 int numerRezerwacji{}, iloscGosci{};
+	 wyswietlanieRezerwacji();
+	 cout << endl;
+	 cout << "Wprowadz dane jeszcze raz";
+	 cout << "Podaj numer rezerwacji: ";
+	 cin >> numerRezerwacji;
+	 string imie, nazwisko, numerPokoju;
+	 ifstream plik("rezerwacje.txt"); // Otwieramy plik do odczytu
+	 if (!plik) {
+		 cerr << "Nie mozna zmienic rezerwacji" << endl;
+		 return;
+	 }
+
+	 vector<string> linie;
+	 string linia;
+	 while (getline(plik, linia)) {
+		 linie.push_back(linia);
+	 }
+	 plik.close();
+
+	 // Sprawdzenie, czy podana linia istnieje
+	 if (numerRezerwacji < 1 || numerRezerwacji > linie.size()) {
+		 cerr << "Blad" << endl;
+		 return;
+	 }
+	 cout << "Podaj ilosc gosci: ";
+	 cin >> iloscGosci;
+	 cout << "Podaj numer pokoju: ";
+	 cin >> numerPokoju;
+	 if (iloscGosci == 2)
+	 {
+
+		 cout << "Podaj imie pierwszego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko pierwszego goscia: ";
+		 cin >> nazwisko;
+		 g1.imie = imie;
+		 g1.nazwisko = nazwisko;
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+		 linie[numerRezerwacji - 1] = numerPokoju + " " + g1.imie + " " + g1.nazwisko + " " + g2.imie + " " + g2.nazwisko;
+	 }
+	 else if (iloscGosci == 3)
+	 {
+
+		 cout << "Podaj imie pierwszego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko pierwszego goscia: ";
+		 cin >> nazwisko;
+		 g1.imie = imie;
+		 g1.nazwisko = nazwisko;
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+		 cout << "Podaj imie trzeciego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko trzeciego goscia: ";
+		 cin >> nazwisko;
+		 g3.imie = imie;
+		 g3.nazwisko = nazwisko;
+
+		 linie[numerRezerwacji - 1] = numerPokoju + " " + g1.imie + " " + g1.nazwisko + " " + g2.imie + " " + g2.nazwisko + " " + g3.imie + " " + g3.nazwisko;
+	 }
+	 else if (iloscGosci == 4)
+	 {
+		cout << "Podaj imie pierwszego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko pierwszego goscia: ";
+		 cin >> nazwisko;
+		 g1.imie = imie;
+		 g1.nazwisko = nazwisko;
+		 cout << "Podaj imie drugiego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko drugiego goscia: ";
+		 cin >> nazwisko;
+		 g2.imie = imie;
+		 g2.nazwisko = nazwisko;
+		 cout << "Podaj imie trzeciego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko trzeciego goscia: ";
+		 cin >> nazwisko;
+		 g3.imie = imie;
+		 g3.nazwisko = nazwisko;
+		 cout << "Podaj imie czwartego goscia: ";
+		 cin >> imie;
+		 cout << "Podaj nazwisko czwartego goscia: ";
+		 cin >> nazwisko;
+		 g4.imie = imie;
+		 g4.nazwisko = nazwisko;
+		 linie[numerRezerwacji - 1] = numerPokoju + " " + g1.imie + " " + g1.nazwisko + " " + g2.imie + " " + g2.nazwisko + " " + g3.imie + " " + g3.nazwisko + " " + g4.imie + " " + g4.nazwisko;
+	 }
+	 else
+		 cout << "Blad";
+				
+	 ofstream plik1("rezerwacje.txt"); // Otwieramy plik do zapisu
+	 if (!plik1) {
+		 cerr << "Nie mozna aktualnie zmienic rezerwacji" << endl;
+		 return;
+	 }
+	 for (const auto& ln : linie)
+	 {
+		 plik1 << ln << endl;
+	 }
+	 plik1.close();
+ }
