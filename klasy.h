@@ -88,7 +88,6 @@ int sprawdznieDostepnosci(int przyjazd, int wyjazd, int iloscOsob);//na podstawi
 void wyswietlanieRezerwacji();
 void tworzenieRezerwacji();//pobiera od u¿ytdownika dane na temat pobytu
 int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ
-void tworzenieOpinii();
 int przechwytywanieID();//funkcja zwraca nr id, inkrementuje je i zapisuje do pliku now¹ wartoœæ
 void listagosci(int rozmiar_pokoju,int id, string linia);
 bool sprawdzaniePokoju(int p, int w, int nrPokoju);

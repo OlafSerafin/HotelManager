@@ -362,8 +362,6 @@ void tworzenieRezerwacji()
 	}
 
 }
-
-
 Rezerwacja::Rezerwacja(int id, int nrp, int ilosc, int dp, int dw) :
 	ID(id),numerPokoju(nrp), iloscOsob(ilosc), dataPrzyjazdu(dp), dataWyjazdu(dw) 
 {
