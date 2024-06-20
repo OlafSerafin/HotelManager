@@ -18,10 +18,10 @@ int main()
 	{
 		cout << "Witamy Cie w naszym hotelu!!!" << endl;
 		cout << endl;
-		cout << "Zarezerwuj pokoj - 1" << endl;
-		cout << "Zmien rezerwacje - 2" << endl;
-		cout << "Wyswietl rezerwacje - 3" << endl;
-		cout << "Wyjscie - 4" << endl;
+		cout << "1 - " << "Zarezerwuj pokoj" << endl;
+		cout << "2 - " << "Zmien rezerwacje" << endl;
+		cout << "3 - " << "Wyswietl rezerwacje" << endl;
+		cout << "4 - " << "Wyjscie" << endl;
 		while (true)
 		{
 			if (GetAsyncKeyState('1') & 0x8000)

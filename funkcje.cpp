@@ -165,7 +165,9 @@ void wyswietlanieRezerwacji() {
 	if (linia[0] > 0) {
 		pokoj = static_cast<int>(linia[0]) - 48;
 		int cena = sprawdzcene(pokoj);
-		std::cout << "Numer pokoju " << pokoj << endl;
+		system("cls");
+		std::cout << "Numer rezerwacji: " << *id << endl;
+		std::cout << "Numer pokoju: " << pokoj << endl;
 		if (pokoj <= 3) {
 			Pokoj2* pokoik = new Pokoj2(pokoj,cena);
 			pokoik->wyszukajgoscia(*id);
@@ -194,8 +196,8 @@ void wyswietlanieRezerwacji() {
 
 
 void dane(int przyjazd, int wyjazd, int cena) {
-	std::cout << "Dzien przyjazdu: " << konwersja_na_dzien(przyjazd)<<"."<<konwersja_na_miesiac(przyjazd) << std::endl;
-	std::cout << "Dzien odjazdu: " << konwersja_na_dzien(wyjazd) << "." << konwersja_na_miesiac(wyjazd) << std::endl;
+	std::cout << "Dzien przyjazdu (dzien.miesiac): " << konwersja_na_dzien(przyjazd)<<"."<<konwersja_na_miesiac(przyjazd) << std::endl;
+	std::cout << "Dzien odjazdu (dzien.miesiac): " << konwersja_na_dzien(wyjazd) << "." << konwersja_na_miesiac(wyjazd) << std::endl;
 	std::cout << "Ilosc dni (razem): " << wyjazd - przyjazd << std::endl;
 	std::cout << "Cena: " << (wyjazd -przyjazd)*cena << std::endl;
 }
