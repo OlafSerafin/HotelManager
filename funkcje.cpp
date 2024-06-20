@@ -776,7 +776,7 @@ int konwersja(int dzien, int miesiac)
 	 int numerRezerwacji{}, iloscGosci{};
 	 wyswietlanieRezerwacji();
 	 cout << endl;
-	 cout << "Wprowadz dane jeszcze raz";
+	 cout << "Wprowadz dane jeszcze raz"<<endl;
 	 cout << "Podaj numer rezerwacji: ";
 	 cin >> numerRezerwacji;
 	 string imie, nazwisko, numerPokoju;
